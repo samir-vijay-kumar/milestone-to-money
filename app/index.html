@@ -15,310 +15,352 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap">
 <style>
-:root{--ink:#000;--ink2:#2b2b2b;--mut:#63666a;--line:#d0d0ce;--bg:#f4f4f2;--w:#fff;--g:#86bc25;--gd:#26890d;--gl:#eef6e0;--warn:#da291c;--amb:#ed8b00;--ambl:#fff3e0}
+:root{--ink:#000;--ink2:#2b2b2b;--mut:#5a5d61;--line:#d0d0ce;--bg:#f4f4f2;--w:#fff;--g:#86bc25;--gd:#217a0b;--gl:#eef6e0;--amb:#ed8b00;--ambl:#fff3e0;--ambd:#8a4b00}
 *{box-sizing:border-box}html,body{height:100%}
-body{margin:0;font:14px/1.45 "Open Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
-button{font:inherit;cursor:pointer;color:inherit}
-.strip{height:38px;flex:none;background:#000;color:#fff;display:flex;align-items:center;gap:14px;padding:0 16px;font-size:12px}
-.strip b{font-weight:700}.strip .tag{border:1px solid #555;border-radius:2px;padding:1px 6px;color:#bbb}
-.sw{margin-left:auto;display:flex;border:1px solid #555;border-radius:2px;overflow:hidden}
-.sw button{background:none;border:0;color:#bbb;padding:4px 12px;font-size:12px}.sw button[aria-pressed=true]{background:var(--g);color:#000;font-weight:700}
+body{margin:0;font:15px/1.45 "Open Sans","Noto Sans Devanagari",system-ui,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column;-webkit-font-smoothing:antialiased;overflow:hidden}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+h1:focus{outline:none}
+:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
+.strip :focus-visible,.top :focus-visible,.tourbar :focus-visible,.pt :focus-visible{outline-color:var(--g)}
+/* top strip: outside the product */
+.strip{flex:none;background:#000;color:#fff;display:flex;align-items:center;gap:14px;padding:5px 16px;font-size:12px;border-bottom:1px solid #333}
+.strip b{font-weight:700;white-space:nowrap}.strip a{color:#fff;white-space:nowrap}
+.strip .tag{border:1px solid #666;border-radius:2px;padding:1px 6px;color:#ccc;white-space:nowrap}.strip .fx{color:#aaa}
+.sw{margin-left:auto;display:flex;border:1px solid #666;border-radius:2px;overflow:hidden}
+.sw button{background:none;border:0;color:#ccc;padding:5px 12px;font-size:12px;min-height:30px}.sw button+button{border-left:1px solid #666}
+.sw button[aria-pressed=true]{background:var(--g);color:#000;font-weight:700}
 .embed .strip{display:none}
-.narrow .strip .fx,.narrow .sw{display:none}.narrow .strip{gap:10px}
+.tourbar{display:none;flex:none;align-items:center;gap:12px;background:#1f1f1f;color:#fff;padding:6px 8px 6px 16px;font-size:14px;line-height:1.3}
+.touring .tourbar{display:flex}.tourbar small{display:block;color:#bbb;font-size:12px}
+.tourbar button{margin-left:auto;background:var(--g);color:#000;border:0;border-radius:2px;font-weight:700;padding:0 16px;min-height:44px;white-space:nowrap}
 /* desktop */
 .app{flex:1;min-height:0;display:flex;flex-direction:column}
-.top{height:56px;flex:none;background:#000;color:#fff;display:flex;align-items:center;padding:0 24px;gap:18px}
-.logo{font-weight:800;font-size:17px;letter-spacing:-.01em}.logo i{font-style:normal;color:var(--g)}
+.top{min-height:56px;flex:none;background:#000;color:#fff;display:flex;align-items:center;padding:0 24px;gap:18px}
+.logo{font-weight:800;font-size:17px;letter-spacing:-.01em;white-space:nowrap}.logo i{font-style:normal;color:var(--g)}
 .proj{color:#bbb;font-size:13px;border-left:1px solid #444;padding-left:18px}
-.top .me{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:#ddd}
-.av{width:30px;height:30px;border-radius:50%;background:var(--g);color:#000;font-weight:700;display:grid;place-items:center;font-size:12px}
+.me{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:#ddd}
+.av{width:32px;height:32px;flex:none;border-radius:50%;background:var(--g);color:#000;font-weight:700;display:grid;place-items:center;font-size:12px}
 .body{flex:1;min-height:0;display:flex}
-.side{width:208px;flex:none;background:var(--w);border-right:1px solid var(--line);padding:18px 0}
-.side button{display:flex;justify-content:space-between;width:100%;text-align:left;border:0;background:none;padding:10px 22px;font-size:14px;color:var(--ink2);border-left:4px solid transparent}
+.side{width:200px;flex:none;background:var(--w);border-right:1px solid var(--line);padding:18px 0}
+.side button{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:44px;text-align:left;border:0;background:none;padding:8px 20px;color:var(--ink2);border-left:4px solid transparent;white-space:nowrap}
 .side button[aria-current=page]{border-left-color:var(--g);font-weight:700;background:#f7f7f5}
-.side .n{font-size:11px;background:var(--ink);color:#fff;border-radius:10px;padding:0 7px;line-height:18px}
-.side .foot{margin:24px 22px 0;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:var(--mut)}
-.main{flex:1;min-width:0;overflow:auto;padding:26px 30px}
-h1{font-size:26px;font-weight:800;margin:0 0 4px;letter-spacing:-.01em}
-.sub{color:var(--mut);margin:0 0 20px}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
-.kpi{background:var(--w);border:1px solid var(--line);padding:14px 16px;position:relative}
-.kpi small{display:block;color:var(--mut);font-size:12px}.kpi b{font-size:24px;font-weight:800;display:block;margin-top:2px}
-.kpi .d{font-size:12px;color:var(--gd);font-weight:600}.kpi.al{border-top:4px solid var(--amb)}.kpi.ok{border-top:4px solid var(--g)}
+.side .n{font-size:12px;background:var(--ink);color:#fff;border-radius:10px;padding:0 7px;line-height:19px}
+.main{flex:1;min-width:0;overflow:auto;padding:22px 28px 32px;position:relative}
+h1{font-size:28px;line-height:1.2;font-weight:800;margin:0 0 4px;letter-spacing:-.015em}
+.sub{color:var(--mut);margin:0 0 16px;max-width:100ch}
 .panel{background:var(--w);border:1px solid var(--line);padding:18px 20px;margin-bottom:16px}
-.panel h2{font-size:15px;font-weight:700;margin:0 0 12px;display:flex;justify-content:space-between;align-items:baseline}
-.panel h2 span{font-weight:400;font-size:12px;color:var(--mut)}
-.chain{display:grid;grid-template-columns:1fr 60px 1fr 60px 1fr 60px 1fr;align-items:center}
-.node{border:2px solid var(--ink);padding:10px 12px;min-height:78px}
-.node small{display:block;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
-.node b{display:block;font-size:18px;font-weight:800}.node span{font-size:12px;color:var(--mut)}
-.node.warn{border-color:var(--amb);background:var(--ambl)}
-.pipe{height:6px;background:#e2e2e0;position:relative;overflow:hidden;margin:0 6px}
-.pipe i{position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--g),transparent);width:40%;animation:flow 2.2s linear infinite}
-.pipe.slow i{animation-duration:4.5s;background:linear-gradient(90deg,transparent,var(--amb),transparent)}
-@keyframes flow{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);padding:8px 10px;border-bottom:2px solid var(--ink)}
-td{padding:11px 10px;border-bottom:1px solid #e6e6e4}
-.pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:2px}
-.pill.a{background:var(--ambl);color:#8a4b00}.pill.g{background:var(--gl);color:#1d6b0a}.pill.r{background:#fde8e6;color:#a31c12}.pill.k{background:#eee;color:#333}
-.btn{border:2px solid var(--ink);background:var(--ink);color:#fff;font-weight:700;padding:9px 16px;border-radius:2px;font-size:13px}
+.panel h2{font-size:17px;font-weight:700;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.panel h2 span{font-weight:400;font-size:13px;color:var(--mut)}
+.flow{background:var(--w);border-top:4px solid var(--ink);padding:18px 20px 12px;margin-bottom:16px}
+.flow svg{display:block;width:100%;height:auto}
+.flow text{font-family:"Open Sans",sans-serif;font-size:15px;fill:#000}.flow .t2{fill:#5a5d61;font-size:14px}.flow .big{font-weight:800;font-size:25px;letter-spacing:-.01em}.flow .b{font-weight:700}
+.flow ul{display:none;list-style:none;margin:0;padding:0}
+.flow li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid #e6e6e4}.flow li b{font-size:18px}.flow li i{grid-column:1/-1;height:12px;background:var(--c);width:var(--p);min-width:4px}
+.flow li.no i{background:none;border:2px dashed #888;width:100%}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:13px;font-weight:600;color:var(--mut);padding:6px 10px;border-bottom:2px solid var(--ink)}
+td{padding:10px;border-bottom:1px solid #e6e6e4;vertical-align:middle}td small{display:block;color:var(--mut);font-size:13px}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.btn{border:2px solid var(--ink);background:var(--ink);color:#fff;font-weight:700;padding:9px 16px;border-radius:2px;font-size:14px;min-height:44px}
 .btn.o{background:#fff;color:var(--ink)}.btn.g{background:var(--g);border-color:var(--g);color:#000}
-.btn.s{padding:5px 10px;font-size:12px;white-space:nowrap}
-.btn:focus-visible,.side button:focus-visible,.sw button:focus-visible{outline:3px solid var(--g);outline-offset:2px}
-.row{display:flex;gap:16px}.row>*{flex:1}
-.feed div{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #eee;font-size:13px}.feed div:last-child{border:0}
-.feed em{font-style:normal;color:var(--mut);font-size:12px;min-width:54px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--g);margin-top:6px;flex:none}.dot.a{background:var(--amb)}
-.new{animation:pop .6s ease}@keyframes pop{0%{background:var(--gl)}100%{background:transparent}}
-.ai{border:1px solid var(--line);border-left:4px solid var(--g);background:#fafaf8;padding:12px 14px;font-size:13px}
-.ai b.lab{display:inline-block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:#000;color:#fff;padding:1px 6px;margin-right:6px;border-radius:2px}
-.tie{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line)}
-.tie>div{padding:0}.tie h3{margin:0;font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding:10px 14px;background:#f2f2f0;border-bottom:1px solid var(--line)}
-.tie .ln{display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #eee;font-size:13px;min-height:42px;align-items:center}
-.tie>div+div{border-left:1px solid var(--line)}
-.ln.bad{background:var(--ambl)}.ln.bad b{color:#8a4b00}
-.done-banner{display:flex;gap:12px;align-items:center;background:var(--gl);border:1px solid var(--g);padding:12px 14px;font-weight:600}
-.tick{width:26px;height:26px;border-radius:50%;background:var(--g);display:grid;place-items:center;flex:none}
-.tick svg{width:14px;height:14px}.tick path{stroke-dasharray:20;stroke-dashoffset:20;animation:draw .5s .1s ease forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.trk{display:flex;gap:3px;margin-top:6px}.trk i{flex:1;height:5px;background:#e2e2e0;position:relative;overflow:hidden}
-.trk i.on::after{content:"";position:absolute;inset:0;background:var(--g);transform-origin:left;animation:fill .5s ease both}
-@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.trkl{display:flex;justify-content:space-between;font-size:10px;color:var(--mut);margin-top:3px}
+.btn.s{padding:4px 12px;font-size:13px;min-height:36px}.lk{border:0;background:none;padding:6px 0;font-weight:700;text-decoration:underline;text-align:left;min-height:36px}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.ml{display:none}.sent{font-size:13px;color:var(--gd);font-weight:600}
+.row{display:flex;gap:16px}.row>*{flex:1;min-width:0}
+.ai{border:1px solid var(--line);background:#fafaf8;padding:12px 14px;font-size:14px;margin-bottom:12px}
+.lab{display:inline-block;font-size:12px;font-weight:700;background:#000;color:#fff;padding:0 7px;margin-right:7px;border-radius:2px}
+.ai.un{background:var(--ambl);border-color:#e3b36b}.ai.un .lab{background:var(--ambd)}
+.ai small{display:block;color:var(--mut);font-size:13px;margin-top:4px}
+.do{width:34%}tr.bad td{background:var(--ambl)}tr.bad td small{color:var(--ambd)}tr.bk td{background:var(--gl)}
+.seg{display:inline-flex;border:2px solid #000;border-radius:2px;overflow:hidden}.seg button{border:0;background:#fff;padding:4px 14px;font-weight:700;font-size:13px;min-height:34px}.seg button[aria-pressed=true]{background:#000;color:#fff}
+.done-banner{display:flex;gap:12px;align-items:center;background:var(--gl);border:1px solid var(--g);padding:12px 14px;margin-bottom:16px}.done-banner div:nth-child(2){flex:1}
+.tick{width:28px;height:28px;border-radius:50%;background:var(--g);display:grid;place-items:center;flex:none}.tick svg{width:15px;height:15px}
+.tick path{stroke-dasharray:20;stroke-dashoffset:20;animation:draw .5s .1s ease forwards}@keyframes draw{to{stroke-dashoffset:0}}
+.trk{display:flex;gap:3px;margin:7px 0 5px}.trk i{flex:1;height:7px;background:#dcdcda}.trk i.on{background:var(--gd)}
+.st{font-size:13px;color:var(--ink2)}.st b{font-weight:700}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid #e6e6e4;font-size:14px}.kv:last-child{border:0}.kv b{text-align:right}
+.kv.tot{border-top:2px solid #000;font-size:16px}
+.tl{margin:4px 0 12px 6px;border-left:2px solid var(--gd);padding-left:16px}
+.tl div{position:relative;padding:0 0 13px;font-size:14px}.tl div small{display:block;color:var(--mut);font-size:13px}
+.tl div::before{content:"";position:absolute;left:-23px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--gd);border:2px solid #fff}
+.tl div.off::before{background:#fff;border:2px solid #777}.tl div.off{color:var(--mut)}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:16px;z-index:20;animation:fade .2s}@keyframes fade{from{opacity:0}}
+.dlg>div{background:#fff;border-top:4px solid var(--g);width:min(480px,100%);max-height:100%;overflow:auto;padding:22px 24px}.dlg h2{margin:0 0 8px;font-size:21px}
 /* phone */
-.phonewrap{display:none;flex:1;min-height:0;align-items:center;justify-content:center;gap:48px;background:#e8e8e6;padding:20px}
+.phonewrap{display:none;flex:1;min-height:0;align-items:center;justify-content:center;gap:48px;background:#e8e8e6;padding:16px 20px}
 .phone .app{display:none}.phone .phonewrap{display:flex}
-.dev{width:360px;height:740px;background:#000;border-radius:44px;padding:10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);flex:none}
+.dev{width:366px;height:min(752px,100%);background:#000;border-radius:44px;padding:10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);flex:none}
 .scr{width:100%;height:100%;background:var(--bg);border-radius:34px;overflow:hidden;position:relative;display:flex;flex-direction:column}
-.side-note{max-width:300px}.side-note small{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);font-weight:700}
-.side-note h2{font-size:26px;font-weight:800;margin:6px 0 10px;line-height:1.15}.side-note p{color:var(--ink2);margin:0 0 12px}
-.side-note .who{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--mut);margin-top:18px}
-.narrow .phonewrap{padding:0;background:var(--bg)}.narrow .dev{width:100%;height:100%;border-radius:0;padding:0;box-shadow:none}.narrow .scr{border-radius:0}.narrow .side-note{display:none}
-.pt{flex:none;background:#000;color:#fff;padding:34px 18px 14px;display:flex;align-items:center;gap:10px}
-.narrow .pt{padding-top:max(14px,env(safe-area-inset-top))}
-.pt b{font-size:16px;font-weight:700}.pt small{display:block;color:#aaa;font-size:11px}
-.pt .bk{background:none;border:0;color:#fff;font-size:22px;padding:0 6px 0 0;line-height:1}
-.pb{flex:1;overflow:auto;padding:14px}
-.pc{background:#fff;border:1px solid var(--line);padding:13px 14px;margin-bottom:10px;width:100%;text-align:left;display:block}
-button.pc:hover{border-color:#999}
-.pc b{font-size:14px}.pc small{color:var(--mut);font-size:12px;display:block}
+.side-note{max-width:310px}.side-note small{font-size:13px;color:var(--mut);font-weight:600}
+.side-note h2{font-size:27px;font-weight:800;margin:4px 0 10px;line-height:1.15;letter-spacing:-.01em}.side-note p{color:var(--ink2);margin:0 0 12px}
+.who{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--mut);margin-top:18px}
+.pt{flex:none;background:#000;color:#fff;padding:26px 16px 12px;display:flex;align-items:center;gap:8px}
+.pt b{font-size:18px;font-weight:700}.pt small{display:block;color:#bbb;font-size:13px}
+.pt .bk{background:none;border:0;color:#fff;font-size:28px;width:44px;height:44px;margin-left:-14px;line-height:1}
+.pb{flex:1;min-height:0;overflow:auto;padding:14px}
+.pc{background:#fff;border:1px solid var(--line);padding:12px 14px;margin-bottom:10px;width:100%;text-align:left;display:block}
+button.pc{border-left:4px solid #000}button.pc:hover{border-color:#777;border-left-color:#000}
+.pc b{font-size:15px}.pc small{color:var(--mut);font-size:13px;display:block}.pc .go{display:block;font-weight:700;font-size:14px;margin-top:4px;text-decoration:underline}
 .money{background:#000;color:#fff;padding:16px;margin-bottom:12px}
-.money small{color:#bbb;font-size:12px}.money b{display:block;font-size:30px;font-weight:800;letter-spacing:-.01em}.money b i{font-style:normal;color:var(--g)}
-.money span{font-size:12px;color:#ccc}
-.lbl{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);font-weight:700;margin:12px 2px 8px}
-.pn{flex:none;display:flex;justify-content:space-around;background:#fff;border-top:1px solid var(--line);padding:8px 0 22px;font-size:11px;color:var(--mut)}
-.narrow .pn{padding-bottom:max(10px,env(safe-area-inset-bottom))}
-.pn button{border:0;background:none;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px}
-.pn button[aria-current=page]{color:#000;font-weight:700}.pn button[aria-current=page]::before{background:var(--g)}
-.pn button::before{content:"";width:18px;height:4px;border-radius:2px;background:transparent;margin-bottom:2px}
-.photo{height:170px;background:linear-gradient(160deg,#9aa39a,#5e6860 60%,#3e4540);position:relative;overflow:hidden;margin-bottom:10px}
-.photo::before{content:"";position:absolute;left:-10%;right:-10%;bottom:30px;height:60px;background:repeating-linear-gradient(90deg,#c9c6bd 0 38px,#b6b2a7 38px 40px);transform:perspective(200px) rotateX(40deg)}
-.photo::after{content:"";position:absolute;left:20px;right:20px;top:26px;height:10px;background:repeating-linear-gradient(90deg,#d6a24a 0 6px,transparent 6px 14px);opacity:.8}
-.photo span{position:absolute;left:10px;bottom:8px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;padding:3px 7px}
-.kv{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee;font-size:13px}.kv:last-child{border:0}
-.pbtn{width:100%;margin-top:8px;padding:13px;font-size:14px}
-.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;padding:10px 18px 24px;transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:5;border-top:4px solid var(--g)}
-.sheet.open{transform:none}
-.scrim{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:4}.scrim.open{opacity:1;pointer-events:auto}
-.grab{width:40px;height:4px;background:#ccc;border-radius:2px;margin:0 auto 12px}
-.sheet .amt{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:2px 0 8px}
-.note{font-size:12px;color:var(--mut);margin:8px 0}
-.toast{position:absolute;left:12px;right:12px;top:40px;background:#fff;border-left:4px solid var(--g);box-shadow:0 10px 30px -10px rgba(0,0,0,.4);padding:10px 12px;font-size:13px;z-index:6;transform:translateY(calc(-100% - 60px));transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-.toast.open{transform:none}.toast small{display:block;color:var(--mut);font-size:11px}
-.tl{margin:4px 0 0 6px;border-left:2px solid var(--g);padding-left:16px}
-.tl div{position:relative;padding:0 0 14px;font-size:13px}.tl div small{display:block;color:var(--mut);font-size:12px}
-.tl div::before{content:"";position:absolute;left:-23px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--g);border:2px solid #fff}
-.tl div.off::before{background:#fff;border:2px solid #999}.tl div.off{color:var(--mut)}
-.big-ok{text-align:center;padding:22px 10px 12px}
-.big-ok .tick{width:64px;height:64px;margin:0 auto 10px}.big-ok .tick svg{width:30px;height:30px}
-.big-ok b{display:block;font-size:30px;font-weight:800}
-.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:#fff;padding:4px 10px;font-size:12px;border-radius:2px}
-.chip[aria-pressed=true]{border-color:#000;background:#000;color:#fff}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.money small{color:#ccc;font-size:14px}.money strong{display:block;font-size:34px;line-height:1.15;font-weight:800;letter-spacing:-.02em}.money span{font-size:14px;color:#ddd;display:block;margin-top:3px}
+.lbl{font-size:14px;font-weight:700;margin:14px 2px 8px}
+.pn{flex:none;display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:max(6px,env(safe-area-inset-bottom))}
+.pn button{flex:1;border:0;border-top:4px solid transparent;background:none;color:var(--mut);min-height:52px;font-size:14px}
+.pn button[aria-current=page]{color:#000;font-weight:700;border-top-color:var(--g)}
+.photo{height:190px;margin-bottom:10px;position:relative;overflow:hidden;background:#dfe3e3}.photo svg{width:100%;height:100%;display:block}
+.photo span{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.75);color:#fff;font-size:13px;padding:3px 8px}
+.cam{height:190px;width:100%;border:2px dashed #777;background:#fff;margin-bottom:10px;display:grid;place-content:center;justify-items:center;gap:6px;font-weight:700;font-size:16px}.cam svg{width:44px;height:44px}.cam small{font-weight:400;color:var(--mut);font-size:13px}
+.qty{display:flex;align-items:center;gap:6px}.qty button{width:44px;height:44px;border:2px solid #000;background:#fff;font-size:20px;font-weight:700;border-radius:2px}.qty b{min-width:68px;text-align:center;font-size:17px}
+.pbtn{width:100%;margin-top:8px;font-size:16px;min-height:50px}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.5);z-index:4;animation:fade .25s}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:96%;overflow:auto;background:#fff;padding:14px 18px max(18px,env(safe-area-inset-bottom));z-index:5;border-top:4px solid var(--g);animation:up .35s cubic-bezier(.2,.8,.2,1)}
+.still .sheet,.still .scrim,.still.dlg{animation:none}
+@keyframes up{from{transform:translateY(100%)}}
+.sheet .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--gd);font-weight:700}
+.sheet .lang{border:1px solid #777;background:#fff;color:#000;border-radius:2px;min-height:36px;padding:0 12px;font-size:14px;font-weight:600;flex:none}
+.amt{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin:2px 0 4px}
+.note{font-size:13px;color:var(--mut);margin:8px 0}.sheet ul{margin:8px 0;padding-left:18px;font-size:14px}.sheet li{margin:5px 0}
+.toast{position:absolute;left:12px;right:12px;top:34px;background:#fff;border-left:4px solid var(--g);box-shadow:0 10px 30px -10px rgba(0,0,0,.5);padding:12px;font-size:14px;z-index:6;animation:down .4s cubic-bezier(.2,.8,.2,1)}@keyframes down{from{transform:translateY(-160%)}}
+.big-ok{text-align:center;padding:12px 8px 4px}.big-ok .tick{width:54px;height:54px;margin:0 auto 8px}.big-ok .tick svg{width:28px;height:28px}.big-ok strong{display:block;font-size:30px;line-height:1.2;font-weight:800;letter-spacing:-.02em}
+@media(max-width:1000px){
+ .strip .fx{display:none}.side-note{max-width:230px}.phonewrap{gap:28px}
+ .body{flex-direction:column}.side{width:auto;display:flex;overflow-x:auto;padding:0 8px;border-right:0;border-bottom:1px solid var(--line)}
+ .side button{width:auto;border-left:0;border-bottom:4px solid transparent;padding:8px 14px}.side button[aria-current=page]{border-bottom-color:var(--g)}
+ .main{padding:18px 20px 28px}
+}
+@media(max-width:820px){.flow svg{display:none}.flow ul{display:block}.row{flex-direction:column;gap:0}}
+@media(max-width:600px){
+ .strip{flex-wrap:wrap;gap:4px 10px;padding:max(6px,env(safe-area-inset-top)) 12px 6px}.strip b{display:none}.strip .tag{margin-left:auto}
+ .sw{margin:0;width:100%}.sw button{flex:1;min-height:40px;padding:2px 4px;font-size:13px}.sw em{display:none}
+ .top{padding:8px 16px;min-height:48px}.proj,.me span{display:none}
+ .phonewrap{padding:0;background:var(--bg)}.dev{width:100%;height:100%;border-radius:0;padding:0;box-shadow:none}.scr{border-radius:0}.side-note{display:none}.pt{padding-top:12px}
+ .main{padding:16px 16px 28px}h1{font-size:24px}.panel{padding:14px}.panel h2{flex-direction:column;gap:0}
+ .do{width:auto}.stack thead{display:none}.stack tr{display:block;border-bottom:1px solid #ccc;padding:8px 0}.stack td{display:flex;justify-content:space-between;gap:14px;border:0;padding:5px 8px;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);font-size:13px;text-align:left;flex:none}.stack td:first-child{display:block;text-align:left}.stack td:first-child::before,.stack td[data-l=""]::before{content:none}.stack td:empty{display:none}.stack td.w{display:block;text-align:left}
+ .done-banner{flex-wrap:wrap}.done-banner div:nth-child(2){flex:1 1 200px}.done-banner .btn,.acts .btn{width:100%}.ml{display:inline;color:var(--mut);font-size:13px}.stack td.w .seg{display:flex;width:max-content;margin-top:6px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.tick path{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
-<div class="strip"><b>Milestone to Money</b><span class="tag">Unofficial concept<span class="fx"> · not affiliated with Deloitte</span></span><span class="fx" style="color:#888">Fictional people and figures</span>
-  <div class="sw" role="group" aria-label="View"><button data-dev="desk" aria-pressed="true">Desktop · Kavita</button><button data-dev="phone" aria-pressed="false">Phone · Rakesh</button></div></div>
+<div class="strip"><a href="../" id="back">‹ Story</a><b>Milestone to Money</b><span class="tag">Unofficial concept<span class="fx"> · not affiliated with Deloitte</span></span><span class="fx">Fictional people and figures</span>
+  <div class="sw" role="group" aria-label="Whose view"><button data-dev="desk">Kavita<em style="font-style:normal"> · owner</em></button><button data-dev="epc">Priya<em style="font-style:normal"> · main contractor</em></button><button data-dev="phone">Rakesh<em style="font-style:normal"> · subcontractor</em></button></div></div>
+<div class="tourbar" id="tour"><div id="tourt"></div><button data-act="next" id="tourn">Next</button></div>
 <div class="app">
-  <div class="top"><div class="logo">Milestone<i>→</i>Money</div><div class="proj">Riverside Pune · Phase 2 · Owner view</div>
-    <div class="me">Kavita Joshi, Project finance<div class="av">KJ</div></div></div>
-  <div class="body">
-    <nav class="side" aria-label="Sections">
-      <button data-view="map">Money map</button>
-      <button data-view="tie">Bill check <span class="n" id="tieN">1</span></button>
-      <button data-view="ms">Milestones</button>
-      <button data-view="chg">Changes <span class="n" id="chgN">1</span></button>
-      <div class="foot">Unofficial concept by Samir Vijay Kumar. Not affiliated with Deloitte.</div>
-    </nav>
-    <main class="main" id="main"></main>
-  </div>
+  <div class="top"><div class="logo">Milestone<i>→</i>Money</div><div class="proj" id="proj"></div><div class="me" id="me"></div></div>
+  <div class="body"><nav class="side" aria-label="Sections" id="side"></nav><main class="main" id="main"></main></div>
 </div>
-<div class="phonewrap">
-  <div class="dev"><div class="scr" id="pscr"></div></div>
-  <div class="side-note" id="pnote"></div>
-</div>
+<div class="phonewrap"><div class="dev"><div class="scr" id="pscr"></div></div><div class="side-note" id="pnote"></div></div>
+<div id="dlg"></div>
 <script>
 /* Milestone to Money prototype · Author: Samir Vijay Kumar · © 2026 Samir Vijay Kumar */
 (function(){
 var B=document.body,Q=new URLSearchParams(location.search),mq=matchMedia("(max-width:600px)");
-if(Q.has("embed"))B.classList.add("embed");
-if(mq.matches)B.classList.add("narrow");
-var S={view:Q.get("view")||"map",pv:Q.get("pview")||"work",dev:(Q.get("device")==="phone"||mq.matches)?"phone":"desk",
-  s5done:false,paid:false,tieDone:false,chgOk:false,sheet:false};
 var RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+if(Q.has("embed"))B.classList.add("embed");
 function $(s,r){return(r||document).querySelector(s)}
-function L(n){return "₹"+n.toFixed(1)+" L"}
-function trk(n){var h='<div class="trk">';for(var i=0;i<4;i++)h+='<i class="'+(i<n?"on":"")+'" style="--d:'+i+'"></i>';return h+'</div><div class="trkl"><span>Done</span><span>Verified</span><span>Certified</span><span>Paid</span></div>'}
-var TICK='<div class="tick"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3L13 4.5" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
-function count(el,to,fmt,ms){if(RM||!el){if(el)el.textContent=fmt(to);return}var t0=null,from=0;function f(t){t0=t0||t;var p=Math.min(1,(t-t0)/(ms||700));el.textContent=fmt(from+(to-from)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
 
-/* ---------- desktop ---------- */
+/* ---------- the numbers (lakh, unless named otherwise) ---------- */
+var SLAB=1840000,DAYS=75,RATE=9,LOAN=18;
+var FEE=Math.round(SLAB*RATE/100*DAYS/365),NET=SLAB-FEE,LOANCOST=Math.round(SLAB*LOAN/100*DAYS/365);
+function R(n){return "₹"+n.toLocaleString("en-IN")}
+function L(n){return "₹"+n.toFixed(1)+" L"}
+function Cr(l){return "₹"+(l/100).toFixed(2)+" Cr"}
+var BILL=482,PRIYA="Priya Nair, contractor's commercial manager",ANIL="Anil Deshmukh, site engineer";
+
+var S;
+function fresh(){return{view:"map",ev:"desk",pv:"work",dev:mq.matches?"phone":"desk",photo:false,qty:142,s5:false,paid:false,sheet:0,waited:false,hi:false,
+  lift:"hold",asked:false,all:false,dlg:false,ok:false,colCert:false,own:false,epc:false,nudge:false,recheck:false,shree:false,open:-1,tour:0}}
+S=fresh();
+if(Q.get("view"))S.view=Q.get("view"),S.dev="desk";
+if(Q.get("device"))S.dev=Q.get("device");
+if(Q.get("pview")){S.dev="phone";S.pv=Q.get("pview");if(S.pv==="hero"){S.pv="work";S.sheet=1}if(S.pv==="paid")S.paid=true}
+
+/* what is paid, held and owed to the bank on bill #114 */
+function bill(){var hold=2+(S.colCert?0:9.6)+(S.lift==="hold"?6.2:0),pay=BILL-hold,bank=S.paid?18.4:0;return{hold:hold,pay:pay,bank:bank,con:pay-bank}}
+
+var STEPS=["Done","Verified","Certified","Paid"];
+function trk(n){return '<div class="trk" aria-hidden="true">'+STEPS.map(function(x,i){return '<i class="'+(i<n?"on":"")+'"></i>'}).join("")+'</div>'}
+function step(n,who){return trk(n)+'<div class="st">'+(n?'<b>'+STEPS[n-1]+'</b>, step '+n+' of 4':'<b>Not marked done yet</b>')+(who?' · '+who:'')+'</div>'}
+var TICK='<div class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3L13 4.5" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
+function tl(a){return '<div class="tl">'+a.map(function(x){return '<div class="'+(x[2]?"":"off")+'">'+x[0]+(x[1]?'<small>'+x[1]+'</small>':'')+'</div>'}).join("")+'</div>'}
+function kv(k,v,c){return '<div class="kv '+(c||"")+'"><span>'+k+'</span><b>'+v+'</b></div>'}
+function btn(act,t,c){return '<button class="btn '+(c||"")+'" data-act="'+act+'">'+t+'</button>'}
+
+/* ---------- owner: money map ---------- */
+function flow(){
+  var s=7,y0=62,parts=[["Reached subcontractors",21.6,"72% of what you released","#86bc25",.6,8],["Contractor's own work",4.2,"Their crews, site and fee","#8d9094",.5,188],["On its way",1.9,"Less than 45 days since you paid","#86bc25",.3,246],["Stuck",2.3,"Over 45 days, 3 subcontractors","#ed8b00",.8,298]];
+  var x1=330,x2=640,y=y0,h='<svg viewBox="0 0 1120 326" role="img" aria-label="Of 30 crore released to the main contractor, 21.6 crore reached subcontractors, 4.2 crore was the contractor\'s own work, 1.9 crore is on its way and 2.3 crore is stuck. Payments from subcontractors to crews are not tracked yet.">'+
+  '<text class="b" x="0" y="20">You released</text><text class="big" x="0" y="48">₹30.0 Cr</text><text class="b" x="'+(x1-60)+'" y="20">Main contractor</text><text class="t2" x="'+(x1-60)+'" y="42">received it on time</text>'+
+  '<rect x="0" y="'+y0+'" width="14" height="210" fill="#000"/><rect x="14" y="'+y0+'" width="'+(x1-14)+'" height="210" fill="#86bc25" opacity=".22"/><rect x="'+x1+'" y="'+y0+'" width="14" height="210" fill="#000"/>';
+  parts.forEach(function(p){var t=p[1]*s,m=(x1+14+x2)/2;
+    h+='<path d="M'+(x1+14)+' '+y+'C'+m+' '+y+' '+m+' '+p[5]+' '+x2+' '+p[5]+'V'+(p[5]+t)+'C'+m+' '+(p[5]+t)+' '+m+' '+(y+t)+' '+(x1+14)+' '+(y+t)+'Z" fill="'+p[3]+'" opacity="'+p[4]+'"/><rect x="'+x2+'" y="'+p[5]+'" width="8" height="'+t+'" fill="'+(p[0]==="Stuck"?"#ed8b00":"#000")+'"/>';
+    if(p[1]>20)h+='<text class="b" x="664" y="62">'+p[0]+'</text><text class="big" x="664" y="92">₹21.6 Cr</text><text class="t2" x="664" y="114">'+p[2]+'</text>';
+    else{var c=p[5]+t/2;h+='<text class="b" x="664" y="'+(c-2)+'">'+p[0]+' <tspan font-weight="800">₹'+p[1]+' Cr</tspan></text><text class="t2" x="664" y="'+(c+17)+'">'+p[2]+'</text>'}
+    y+=t});
+  h+='<rect x="894" y="9" width="224" height="150" fill="none" stroke="#777" stroke-width="2" stroke-dasharray="6 6"/><text class="b" x="912" y="56">Crews and suppliers</text><text class="t2" x="912" y="80">Not tracked yet. Needs the</text><text class="t2" x="912" y="100">subcontractors to share</text><text class="t2" x="912" y="120">what they pay out.</text></svg>';
+  h+='<ul aria-label="Where the 30 crore is">'+parts.map(function(p){return '<li style="--c:'+p[3]+';--p:'+(p[1]/21.6*100)+'%"><span>'+p[0]+'</span><b>₹'+p[1].toFixed(1)+' Cr</b><i></i></li>'}).join("")+'<li class="no"><span>Crews and suppliers</span><b>Not tracked yet</b><i></i></li></ul>';
+  return '<div class="flow">'+h+'</div>'}
+function vmap(){
+  return '<h1 tabindex="-1">₹21.6 Cr of your ₹30.0 Cr has reached subcontractors</h1><p class="sub">Riverside Pune, 1 October to today. ₹2.3 Cr has been stuck for over 45 days.</p>'+
+  (S.paid?'<div class="done-banner">'+TICK+'<div><b>Rakesh Formworks was paid today, 75 days early.</b><br>A partner bank paid for Slab 4, so this isn\'t in the ₹30.0 Cr. You repay ₹18.4 L to the bank on 10 March.</div><button class="btn o s" data-view="tie">See it on the bill</button></div>':'')+flow()+
+  '<div class="panel"><h2>Where money is stuck <span>Days since you paid the contractor</span></h2><table class="stack"><thead><tr><th>Subcontractor</th><th class="num">Amount</th><th class="num">Waiting</th><th>Why</th><th>Next step</th></tr></thead><tbody>'+
+  '<tr><td><b>Shree Waterproofing</b></td><td class="num" data-l="Amount">₹1.1 Cr</td><td class="num" data-l="Waiting">62 days</td><td data-l="Why">Contractor hasn\'t passed it on</td><td data-l="Next step">'+(S.shree?'<span class="sent">Contractor will pay on 30 Dec</span>':S.nudge?'<span class="sent">Asked Priya Nair for a date, today</span>':btn("nudge","Ask for a pay date","o s"))+'</td></tr>'+
+  '<tr><td><b>Om MEP Services</b><small>Electrical and plumbing</small></td><td class="num" data-l="Amount">₹0.8 Cr</td><td class="num" data-l="Waiting">51 days</td><td data-l="Why">Held for a second site check</td><td data-l="Next step">'+(S.recheck?'<span class="sent">Asked Anil Deshmukh, today</span>':btn("recheck","Ask for the check","o s"))+'</td></tr>'+
+  '<tr><td><b>Patil Steel</b></td><td class="num" data-l="Amount">₹0.4 Cr</td><td class="num" data-l="Waiting">47 days</td><td data-l="Why">Extra work, no agreed price</td><td data-l="Next step"><button class="btn o s" data-view="chg">Open the change</button></td></tr></tbody></table></div>'}
+
+/* ---------- owner: bill check ---------- */
+var MORE=(function(){var w=["Blockwork","Plaster","Rebar fixing","Wall formwork","Ducting","Cable trays","Fire pipes","Drainage"],pl=["L1, Tower A","L2, Tower A","L3, Tower A","L1, Tower B","L2, Tower B"],a=[],sum=0;
+  for(var i=0;i<38;i++){var v=Math.round((6+((i*37)%97)/97*8)*10)/10;a.push([w[i%8]+" "+pl[Math.floor(i/8)],v]);sum+=v}
+  a.push(["Contractor's own work and fee",Math.round((411.7-sum)*10)/10]);return a})();
+function vtie(){
+  var b=bill(),n=S.colCert?42:41;
+  function r(c,a,x,y,z,e){return '<tr class="'+c+'"><td>'+a+'</td><td class="num" data-l="Billed">'+x+'</td><td class="num" data-l="Certified">'+y+'</td><td class="num" data-l="Pay now">'+z+'</td><td class="w" data-l=""><span class="ml">Result: </span>'+e+'</td></tr>'}
+  var h='<h1 tabindex="-1">Contractor\'s bill #114: pay '+Cr(b.pay)+', hold '+L(b.hold)+'</h1><p class="sub">'+Cr(BILL)+' billed on 44 lines. Subcontract work is billed at cost, and the contractor\'s own work and fee have their own line.</p>';
+  if(S.ok)h+='<div class="done-banner">'+TICK+'<div><b>You approved '+Cr(b.pay)+' today at 16:05.</b><br>Waiting for Arun Mehta, finance director. Bills over ₹1 Cr need two people, so nothing has been paid yet.</div>'+btn("undo","Take it back","o s")+'</div>';
+  else h+='<div class="ai"><span class="lab">AI check</span>'+n+' lines match a certificate. '+(S.colCert?"One is":"Two are")+' billed too high or too early. <b>One I couldn\'t read well enough to judge.</b><small>Compared with contractor certificates and site checks up to 25 Dec, 15:00.</small></div>';
+  h+='<div class="panel"><table class="stack"><thead><tr><th>Work</th><th class="num">Billed</th><th class="num">Certified</th><th class="num">Pay now</th><th style="width:38%">Result</th></tr></thead><tbody>'+
+  (S.colCert?r("","<b>Columns L4, Tower B</b>","₹9.6 L","₹9.6 L","₹9.6 L",'Certified by Priya Nair, today'):r("bad","<b>Columns L4, Tower B</b>","₹9.6 L","None","₹0",'Checked on site on 22 Dec, but not certified<small>Site check 0412, Anil Deshmukh</small>'))+
+  r("bad","<b>Waterproofing, podium</b>","₹22.0 L","₹20.0 L","₹20.0 L",'Billed for 1,100 m². The certificate says 1,000 m²<small>Certificate 0388, 20 Dec</small>')+
+  r("bad","<b>Lift pit walls, Tower A</b>","₹6.2 L","Unclear",S.lift==="hold"?"₹0":"₹6.2 L",'The scanned certificate is hard to read. It could say ₹6.2 L or ₹5.2 L.<small>Certificate 0391. '+(S.ok?(S.lift==="hold"?"You held this line.":"You chose to pay this line."):'Your call:')+'</small>'+(S.ok?"":'<span class="seg" role="group" aria-label="Lift pit walls"><button data-act="lhold" aria-pressed="'+(S.lift==="hold")+'">Hold</button><button data-act="lpay" aria-pressed="'+(S.lift==="pay")+'">Pay ₹6.2 L</button></span>'))+
+  r(S.paid?"bk":"","<b>Slab 4, Tower B</b>","₹18.4 L","₹18.4 L",S.paid?"To the bank":"₹18.4 L",S.paid?'<b>Rakesh Formworks is already paid.</b> ₹18.4 L goes to the bank on 10 March, so the contractor isn\'t paid for it again.':'Matches the certificate of 25 Dec')+
+  r("","Sheet piling, basement","₹14.1 L","₹14.1 L","₹14.1 L","Matches")+
+  (S.all?MORE.map(function(m){return r("",m[0],L(m[1]),L(m[1]),L(m[1]),"Matches")}).join(""):"")+
+  '</tbody></table><button class="lk" data-act="all" aria-expanded="'+S.all+'">'+(S.all?"Hide the 39 matching lines":"Show 39 more lines that match, ₹4.12 Cr")+'</button></div>';
+  h+='<div class="acts">'+(S.ok?"":btn("review","Review and approve","g"))+(S.asked?'<span class="sent" style="align-self:center">Question about the held lines sent to Priya Nair, today</span>':btn("ask","Ask the contractor about the held lines","o"))+'</div>';
+  return h}
+function split(b){return kv("To the contractor, now",Cr(b.con))+(b.bank?kv("To the bank on 10 March, for Slab 4","₹18.4 L"):"")+kv("On hold until the lines are fixed",L(b.hold))+kv("Total billed",Cr(BILL),"tot")}
+
+/* ---------- owner: milestones ---------- */
+function ms(){return[["Slab 4, Tower B","Rakesh Formworks",18.4,S.paid?4:3,S.paid?"partner bank, 25 Dec":"Priya Nair, 25 Dec",["18 Dec","19 Dec","25 Dec, 11:02","25 Dec, 15:41"]],
+  ["Slab 5, Tower B","Rakesh Formworks",19.1,S.s5?1:0,S.s5?"Rakesh Pawar, today":"poured 23 Dec",["25 Dec"]],
+  ["Columns L4, Tower B","Rakesh Formworks",9.6,S.colCert?3:2,S.colCert?"Priya Nair, today":"Anil Deshmukh, 22 Dec",["21 Dec","22 Dec","25 Dec"]],
+  ["Waterproofing, podium","Shree Waterproofing",20.0,3,"Priya Nair, 20 Dec",["12 Dec","14 Dec","20 Dec"]],
+  ["Ducting L2, Tower A","Om MEP Services",8.2,1,"Om MEP, 23 Dec",["23 Dec"]],
+  ["Blockwork L3, Tower A","Sai Masonry",14.1,4,"main contractor, 21 Dec",["20 Nov","22 Nov","27 Nov","21 Dec"]]]}
+function trail(r){var who=[r[1]+", with a photo","Anil Deshmukh, on site","Priya Nair, main contractor",r[0].indexOf("Slab 4")===0?"Partner bank, early":"Main contractor"];return tl(STEPS.map(function(x,i){return[x,i<r[3]?who[i]+" · "+r[5][i]:"Waiting",i<r[3]]}))}
+function vms(){return '<h1 tabindex="-1">Milestones</h1><p class="sub">Every piece of work goes through the same four steps: done, verified, certified, paid. Open one to see who did what, and when.</p><div class="panel"><table class="stack"><thead><tr><th>Milestone</th><th class="num">Value</th><th style="width:42%">Where it is</th><th></th></tr></thead><tbody>'+
+  ms().map(function(r,i){var o=S.open===i;return '<tr><td><b>'+r[0]+'</b><small>'+r[1]+'</small></td><td class="num" data-l="Value">'+L(r[2])+'</td><td class="w" data-l="">'+step(r[3],r[4])+'</td><td data-l=""><button class="btn o s" data-open="'+i+'" aria-expanded="'+o+'" aria-label="'+(o?"Close":"Open")+' the trail for '+r[0]+'">'+(o?"Close":"Open")+'</button></td></tr>'+(o?'<tr><td colspan="4">'+trail(r)+'</td></tr>':'')}).join("")+'</tbody></table></div>'}
+
+/* ---------- changes ---------- */
+function chgTl(me){return tl([[(me==="phone"?"You":"Rakesh Formworks")+" · agreed","24 Dec, 17:40",1],
+  [(me==="epc"?"You":"Main contractor")+(S.epc?" · agreed":" · not agreed yet"),S.epc?"Priya Nair, today":"Waiting for Priya Nair",S.epc],
+  [(me==="desk"?"You":"Owner")+(S.own?" · approved":" · not approved yet"),S.own?"Kavita Joshi, today":"",S.own],
+  [S.own&&S.epc?"Work can start":"Work can't start yet",S.own&&S.epc?"All three have agreed":"All three have to agree first",S.own&&S.epc]])}
+var CHKV=kv("Extra concrete","18 m³")+kv("Contract rate","₹6,400 per m³")+kv("Price","₹1,15,200")+kv("Time","2 more days");
+function vchg(){return '<h1 tabindex="-1">Changes</h1><p class="sub">A change is priced and agreed before the work starts.</p><div class="panel"><h2>Extra shear wall, Tower B, level 6 <span>Raised by the contractor\'s site team, 24 Dec</span></h2><div class="row"><div>'+CHKV+'<div class="ai" style="margin-top:8px"><span class="lab">AI check</span>The price uses the contract rate for M30 concrete. It covers concrete only, so ask if rebar is extra.<small>Contract rates, item 4.2</small></div></div><div>'+chgTl("desk")+
+  (S.own?(S.epc?'':'<p class="sent">Your approval is recorded. We reminded Priya Nair.</p>'):btn("own","Approve for the owner"))+'</div></div></div>'+
+  '<div class="panel"><h2>Extra rebar, podium · Patil Steel <span>Raised after the work, 8 Nov</span></h2><p style="margin:0;max-width:70ch">The contractor is holding ₹0.4 Cr because the extra rebar was fixed before anyone agreed a price. It needs a joint measurement on site before it can be settled.</p></div>'}
+
+/* ---------- main contractor ---------- */
+function task(t,s,a,d){return '<tr><td><b>'+t+'</b><small>'+s+'</small></td><td class="w do" data-l="">'+(d?'<span class="sent">'+d+'</span>':a)+'</td></tr>'}
+function vepc(){var left=[S.colCert,S.epc,S.shree].filter(function(x){return!x}).length;
+  return '<h1 tabindex="-1">'+(left?left+(left===1?" thing is":" things are")+" waiting on you":"Nothing is waiting on you")+'</h1><p class="sub">'+(left?"Clear these and more of bill #114 can be paid now.":"The lines still on hold need a new certificate, or a corrected bill.")+'</p><div class="row"><div class="panel" style="flex:1.7"><h2>Waiting on you</h2><table class="stack"><tbody>'+
+  task("Certify Columns L4, Tower B","₹9.6 L, checked on site by Anil Deshmukh on 22 Dec"+(S.asked?". Kavita has asked about this line.":""),btn("cert","Certify ₹9.6 L","s"),S.colCert&&"Certified today. It's now payable on your bill.")+
+  task("Agree the extra shear wall, level 6","₹1,15,200 and 2 more days. "+(S.own?"Kavita has approved it.":"Rakesh has agreed the price."),btn("epc","Agree the change","s"),S.epc&&"You agreed today")+
+  task("Pay Shree Waterproofing","₹1.1 Cr, 62 days since the owner paid you"+(S.nudge?". Kavita has asked for a date.":""),btn("shree","Set 30 Dec as the pay date","s"),S.shree&&"Paying on 30 Dec. Kavita and Shree can see the date.")+
+  '</tbody></table></div><div style="flex:1"><div class="panel"><h2>Your bill #114</h2>'+split(bill())+'</div><div class="panel"><h2>What others can see</h2><p style="margin:0 0 8px"><b>The owner sees</b> dates, certificates, and whether each subcontractor has been paid.</p><p style="margin:0 0 8px"><b>Subcontractors see</b> only their own work.</p><p style="margin:0"><b>Nobody sees</b> what your own work costs you.</p></div></div></div>'}
+
+var NAV=[["map","Money map"],["tie","Bill check"],["ms","Milestones"],["chg","Changes"]];
 function render(){
-  document.querySelectorAll(".side button").forEach(function(b){b.dataset.view===S.view?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")});
-  $("#tieN").style.display=S.tieDone?"none":"";$("#chgN").style.display=S.chgOk?"none":"";
-  var m=$("#main"),h="";
-  if(S.view==="map"){
-    var reached=21.6+(S.paid?0.18:0),pct=Math.round(reached/30*100);
-    h='<h1>Money map</h1><p class="sub">December · Is our money reaching the people doing the work?</p>'+
-    '<div class="kpis"><div class="kpi"><small>Released to EPC this month</small><b>₹30.0 Cr</b><span class="d">On time</span></div>'+
-    '<div class="kpi ok"><small>Reached subcontractors</small><b id="k2">₹'+reached.toFixed(2)+' Cr</b><span class="d">'+pct+'% of released</span></div>'+
-    '<div class="kpi al"><small>Stuck over 45 days</small><b>₹2.3 Cr</b><span class="d" style="color:#8a4b00">3 subcontractors</span></div>'+
-    '<div class="kpi"><small>Work done to cash, tier 2</small><b id="k4">'+(S.paid?"9":"11")+' days</b><span class="d">was 84 days in March</span></div></div>'+
-    '<div class="panel"><h2>The chain <span>Live · updates as each milestone moves</span></h2><div class="chain">'+
-    '<div class="node"><small>Owner</small><b>₹30.0 Cr</b><span>paid to EPC</span></div><div class="pipe"><i></i></div>'+
-    '<div class="node"><small>EPC contractor</small><b>₹27.4 Cr</b><span>passed on or certified</span></div><div class="pipe"><i></i></div>'+
-    '<div class="node warn"><small>38 subcontractors</small><b>35 on track</b><span>3 waiting over 45 days</span></div><div class="pipe slow"><i></i></div>'+
-    '<div class="node"><small>Crews and suppliers</small><b>1,240 people</b><span>Dec wages due 1 Jan</span></div></div></div>'+
-    '<div class="row"><div class="panel" style="flex:1.7"><h2>Where money is stuck <span>Sorted by days waiting</span></h2><table><thead><tr><th>Subcontractor</th><th>Amount</th><th>Waiting</th><th>Why</th><th></th></tr></thead><tbody>'+
-    '<tr><td><b>Shree Waterproofing</b></td><td>₹1.1 Cr</td><td>62 days</td><td><span class="pill a">Certified, not billed by EPC</span></td><td><button class="btn s o" data-nudge>'+(S.nudged?"Nudged ✓":"Nudge EPC")+'</button></td></tr>'+
-    '<tr><td><b>Om MEP Services</b></td><td>₹0.8 Cr</td><td>51 days</td><td><span class="pill k">Waiting for site check</span></td><td></td></tr>'+
-    '<tr><td><b>Patil Steel</b></td><td>₹0.4 Cr</td><td>47 days</td><td><span class="pill r">Change not agreed</span></td><td><button class="btn s o" data-go="chg">Open</button></td></tr>'+
-    '</tbody></table></div><div class="panel" style="flex:1"><h2>Today</h2><div class="feed">'+
-    (S.paid?'<div class="new"><span class="dot"></span><span><b>Rakesh Formworks paid early</b><br>₹18.4 L · Slab 4, Tower B · partner bank</span></div>':'')+
-    '<div><span class="dot"></span><span><b>Slab 4, Tower B certified</b><br>EPC commercial · 11:02</span></div>'+
-    '<div><span class="dot a"></span><span><b>EPC bill #114 is ready to check</b><br>₹4.82 Cr · 44 lines</span></div>'+
-    '<div><span class="dot"></span><span><b>3 milestones checked on site</b><br>Anil Deshmukh · site engineer</span></div></div></div></div>';
-  }
-  if(S.view==="tie"){
-    h='<h1>Bill check · EPC bill #114</h1><p class="sub">₹4.82 Cr for December · 44 lines checked against certified work</p>';
-    if(S.tieDone){h+='<div class="done-banner">'+TICK+'<span>₹4.70 Cr approved for payment. ₹11.6 L on hold until the two lines are fixed. The EPC has been told why.</span></div><div style="height:16px"></div>'}
-    h+='<div class="ai" style="margin-bottom:16px"><b class="lab">AI check</b>42 of 44 lines match certified work. <b>2 don\'t.</b> Columns L5 is billed before it was certified. Waterproofing is billed for 100 m² more than was certified, so ₹2.0 L too much. <b>Suggestion:</b> pay ₹4.70 Cr now and hold ₹11.6 L. You decide; nothing is paid without your approval.</div>'+
-    '<div class="tie"><div><h3>On the bill</h3><div class="ln"><span>Slab 4, Tower B</span><b>₹18.4 L</b></div><div class="ln bad"><span>Columns L5, Tower B</span><b>₹9.6 L</b></div><div class="ln bad"><span>Waterproofing, podium</span><b>₹22.0 L</b></div><div class="ln"><span>Blockwork L3, Tower A</span><b>₹14.1 L</b></div><div class="ln"><span style="color:#63666a">+ 40 more lines</span><b>₹4.18 Cr</b></div></div>'+
-    '<div><h3>Certified on site</h3><div class="ln"><span>✓ Slab 4 · 25 Dec 11:02</span><b>₹18.4 L</b></div><div class="ln bad"><span>Checked on site, not yet certified</span><b>—</b></div><div class="ln bad"><span>✓ 1,000 m², not 1,100 m²</span><b>₹20.0 L</b></div><div class="ln"><span>✓ Blockwork L3 · 21 Dec</span><b>₹14.1 L</b></div><div class="ln"><span style="color:#63666a">✓ All 40 match</span><b>₹4.18 Cr</b></div></div></div>'+
-    (S.tieDone?'':'<div style="display:flex;gap:12px;margin-top:18px"><button class="btn g" data-act="tieok">Approve ₹4.70 Cr, hold ₹11.6 L</button><button class="btn o" data-act="tieq">Ask the EPC about the 2 lines</button></div>');
-  }
-  if(S.view==="ms"){
-    var rows=[["Slab 4, Tower B","Rakesh Formworks",18.4,S.paid?4:3],["Slab 5, Tower B","Rakesh Formworks",19.1,S.s5done?1:0],["Columns L5, Tower B","Rakesh Formworks",9.6,2],["Waterproofing, podium","Shree Waterproofing",20.0,3],["Ducting L2, Tower A","Om MEP Services",8.2,1],["Blockwork L3, Tower A","Sai Masonry",14.1,4]];
-    h='<h1>Milestones</h1><p class="sub">Every milestone moves through the same four steps, with a name and a time at each.</p><div class="panel"><table><thead><tr><th>Milestone</th><th>Subcontractor</th><th>Value</th><th style="width:300px">Where it is</th></tr></thead><tbody>'+
-    rows.map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+L(r[2])+'</td><td>'+trk(r[3])+'</td></tr>'}).join("")+'</tbody></table></div>';
-  }
-  if(S.view==="chg"){
-    h='<h1>Changes</h1><p class="sub">A change is priced and agreed before the work starts, so it doesn\'t become a dispute later.</p>'+
-    '<div class="panel"><h2>Extra shear wall, Tower B L6 <span>Raised by EPC site team · 24 Dec</span></h2><div class="row"><div><div class="kv"><span>Extra concrete</span><b>18 m³</b></div><div class="kv"><span>Contract rate</span><b>₹6,400 per m³</b></div><div class="kv"><span>Price</span><b>₹1,15,200</b></div><div class="kv"><span>Time</span><b>+2 days</b></div></div>'+
-    '<div><div class="ai"><b class="lab">AI check</b>Priced from the contract rate for M30 concrete. No overlap with existing milestones.</div><div class="tl" style="margin-top:14px"><div>Rakesh Formworks · agreed<small>24 Dec 17:40</small></div><div class="'+(S.chgOk?"":"off")+'">EPC commercial · '+(S.chgOk?"agreed":"waiting")+'<small>'+(S.chgOk?"25 Dec":"—")+'</small></div><div class="'+(S.chgOk?"":"off")+'">Owner · '+(S.chgOk?"approved by you":"your approval")+'</div></div>'+
-    (S.chgOk?'':'<button class="btn" data-act="chgok">Approve change</button>')+'</div></div></div>'+
-    '<div class="panel"><h2>Patil Steel · extra rebar, podium <span>Raised after the work · 9 Nov</span></h2><p style="margin:0 0 6px">₹0.4 Cr claimed after the work was done, with no agreed price. This is the kind of change the app is built to prevent.</p><span class="pill r">Not agreed · 47 days</span></div>';
-  }
-  m.innerHTML=h;m.scrollTop=0;
-  if(S.view==="map"&&S.paid&&S.justPaid){count($("#k2"),21.78,function(v){return "₹"+v.toFixed(2)+" Cr"},900);S.justPaid=false}
-  post();
-}
+  var e=S.dev==="epc",pend={tie:!S.ok,chg:!S.own};
+  $("#proj").textContent="Riverside Pune, phase 2";
+  $("#me").innerHTML=e?'<span>Priya Nair, main contractor</span><div class="av">PN</div>':'<span>Kavita Joshi, project finance, owner</span><div class="av">KJ</div>';
+  $("#side").innerHTML=e?'<button aria-current="page" data-dev="epc">My desk</button>':NAV.map(function(n){return '<button data-view="'+n[0]+'" '+(S.view===n[0]?'aria-current="page"':'')+'>'+n[1]+(pend[n[0]]?'<span class="n" aria-label="1 waiting">1</span>':'')+'</button>'}).join("");
+  $("#main").innerHTML=e?vepc():({map:vmap,tie:vtie,ms:vms,chg:vchg}[S.view]||vmap)();
+  var b=bill();
+  $("#dlg").innerHTML=S.dlg&&!e?'<div class="dlg"><div role="dialog" aria-modal="true" aria-labelledby="dh"><h2 id="dh">Check before you approve</h2>'+split(b)+'<p class="note">Bills over ₹1 Cr need two people. Arun Mehta, finance director, approves after you. Nothing is paid until then.</p><div class="acts">'+btn("tieok","Approve and send to Arun","g")+btn("dclose","Go back","o")+'</div></div></div>':""}
 
 /* ---------- phone ---------- */
-var NOTES={
- work:["Phone · Rakesh, subcontractor","Every job on one track","Done, verified, certified, paid. Rakesh sees where each job stands and the money coming this week."],
- done:["Phone · step 1","Mark it done, with proof","A site photo and the quantity are the proof. The AI checks them first, so the site engineer has nothing to chase."],
- hero:["Phone · step 2","Certified at 11:02. Paid by 4 pm.","The certificate is proof that a bank can fund. Rakesh sees the fee and the usual date, and he can choose to wait."],
- paid:["Phone · step 3","Paid, with the whole trail","Every step has a name and a time, so nobody argues about where the money is."],
- chg:["Phone · side path","Agree the change before the work","Priced from contract rates and agreed by both sides first, so it doesn't turn into a dispute."]};
-function pnav(a){return '<nav class="pn" aria-label="App"><button data-pv="work" '+(a==="work"?'aria-current="page"':'')+'>Work</button><button data-pv="paid" '+(a==="paid"?'aria-current="page"':'')+'>Money</button><button data-pv="chg" '+(a==="chg"?'aria-current="page"':'')+'>Changes</button><button>Me</button></nav>'}
+var NOTES={work:["Rakesh, subcontractor","Every job on one track","Rakesh sees where each job stands, who has it, and when the money is due."],
+ done:["Step 1","Mark it done, with proof","A photo and a quantity. Change the quantity by a lot and the AI says it isn't sure, then leaves it to the site engineer."],
+ hero:["Step 2","Certified at 11:02. In his account by 4 pm.","The fee is shown in rupees, as a yearly rate and next to his own loan. He can wait, and it costs him nothing."],
+ paid:["Step 3","Paid, with the whole trail","Each step has a name and a time, including who repays the bank."],
+ chg:["Side path","Agree the change before the work","Three people have to agree. Each one can only answer for themselves."]};
+function pnav(a){return '<nav class="pn" aria-label="App">'+[["work","Work"],["paid","Money"],["chg","Changes"]].map(function(x){return '<button data-pv="'+x[0]+'" '+(a===x[0]?'aria-current="page"':'')+'>'+x[1]+'</button>'}).join("")+'</nav>'}
+function head(a,b,back){return '<div class="pt">'+(back?'<button class="bk" data-pv="work" aria-label="Back to my work">‹</button>':'')+'<div><small>'+a+'</small><b>'+b+'</b></div></div>'}
+var PHOTO='<svg viewBox="0 0 340 190" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawing of a freshly poured concrete slab with rebar for the next columns"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fa9ba"/><stop offset="1" stop-color="#e6d9c4"/></linearGradient><linearGradient id="sl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9a8a2"/><stop offset="1" stop-color="#cfcdc5"/></linearGradient></defs><path fill="url(#sk)" d="M0 0h340v190H0z"/><path fill="#8d9aa0" d="M0 62h38V40h30v34h26V52h40v24h60V46h34v28h52V58h60v34H0z"/><path d="M276 84V10M276 16h-92M276 16h34M276 10l-60 6M276 10l30 6M204 16v22" stroke="#c58a1c" stroke-width="3" fill="none"/><path fill="url(#sl)" d="M-20 152 62 84h222l78 68v40H-20z"/><path d="M62 84h222M40 102h266M16 122h314" stroke="#8f8d86" stroke-width="1" opacity=".6"/><path fill="#8a5a2b" d="M-20 152h382v12H-20z"/><path fill="#5f3d1c" d="M-20 164h382v30H-20z"/><path d="M30 164v26M90 164v26M150 164v26M210 164v26M270 164v26M330 164v26" stroke="#3f2913" stroke-width="4"/>'+[[92,104,1],[172,104,1],[252,104,1],[62,132,1.35],[172,132,1.35],[282,132,1.35]].map(function(c){return '<g transform="translate('+c[0]+' '+c[1]+') scale('+c[2]+')" stroke="#6d4030" stroke-width="1.6" fill="none"><path d="M-7 0v-30M-3 2v-31M3 2v-31M7 0v-30M-8-8H8M-8-16H8M-8-24H8"/></g>'}).join("")+'</svg>';
+var EN={cert:"Slab 4, certified today at 11:02",due:"Usual payment date",duev:"about 10 March, 75 days",fee:"Fee to get it today",feev:R(FEE)+" · 9% a year",loan:"Same days on your 18% loan",acc:"In your account",accv:"Today by 4 pm",
+  n1:"A partner bank pays you. The owner repays the bank in March. Retention and tax are already taken off.",go:"Check and confirm",wait:"Wait for the usual date",t2:"Check before you confirm",a:"Certified amount",b:"Bank's fee",c:"You receive",d:"Account",dv:"Ending 4471",
+  li:["If the owner repays late, the bank can't ask you for the money.","If the slab fails a later check, your contract applies as usual."],ok:"Get "+R(NET)+" today",back:"Go back",sw:"हिंदी"};
+var HI={cert:"स्लैब 4, आज 11:02 बजे प्रमाणित",due:"सामान्य भुगतान तारीख",duev:"लगभग 10 मार्च, 75 दिन",fee:"आज पैसे पाने का शुल्क",feev:R(FEE)+" · 9% सालाना",loan:"आपके 18% लोन पर इतने ही दिन",acc:"आपके खाते में",accv:"आज शाम 4 बजे तक",
+  n1:"पार्टनर बैंक आपको भुगतान करेगा। मालिक मार्च में बैंक को पैसे लौटाएगा। रिटेंशन और टैक्स पहले ही काट लिए गए हैं।",go:"जाँचें और पुष्टि करें",wait:"सामान्य तारीख तक रुकें",t2:"पुष्टि करने से पहले जाँचें",a:"प्रमाणित राशि",b:"बैंक का शुल्क",c:"आपको मिलेंगे",d:"खाता",dv:"आखिरी अंक 4471",
+  li:["अगर मालिक देर से भुगतान करे, तो बैंक आपसे पैसे नहीं माँग सकता।","अगर बाद की जाँच में स्लैब में कमी मिले, तो आपका अनुबंध पहले की तरह लागू होगा।"],ok:"आज "+R(NET)+" पाएँ",back:"वापस जाएँ",sw:"English"};
+function sheet(){var T=S.hi?HI:EN,h='<div class="scrim" data-act="closehero"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh" lang="'+(S.hi?"hi":"en")+'"><div class="hd"><span id="sh">'+(S.sheet===1?T.cert:T.t2)+'</span><button class="lang" data-act="lang" lang="'+(S.hi?"en":"hi")+'">'+T.sw+'</button></div>';
+  if(S.sheet===1)h+='<div class="amt">'+R(SLAB)+'</div>'+kv(T.due,T.duev)+kv(T.fee,T.feev)+kv(T.loan,R(LOANCOST))+kv(T.acc,T.accv)+'<p class="note">'+T.n1+'</p>'+btn("offer2",T.go,"g pbtn")+btn("wait",T.wait,"o pbtn");
+  else h+=kv(T.a,R(SLAB))+kv(T.b,"− "+R(FEE))+kv(T.c,R(NET),"tot")+kv(T.d,T.dv)+'<ul><li>'+T.li.join('</li><li>')+'</li></ul>'+btn("paynow",T.ok,"g pbtn")+btn("offer1",T.back,"o pbtn");
+  return h+'</div>'}
 function prender(){
-  var p=$("#pscr"),h="",v=S.pv;
-  if(v==="work"||v==="hero"){
-    var exp=S.paid?0:18.4;
-    h='<div class="pt"><div><small>Rakesh Formworks · Riverside Pune</small><b>My work</b></div></div><div class="pb">'+
-    '<div class="money"><small>'+(S.paid?"Paid today":"Coming this week")+'</small><b>'+L(18.4)+''+(S.paid?' <i>✓</i>':'')+'</b><span>Certified ₹31.2 L · Paid this month ₹'+(S.paid?"31.1":"12.8")+' L</span></div>'+
-    '<div class="lbl">Milestones</div>'+
-    '<button class="pc" data-act="'+(S.paid?"gopaid":"openhero")+'"><b>Slab 4, Tower B</b><small>'+(S.paid?"₹18.4 L · paid early 15:41":"₹18.4 L · certified today 11:02 · tap to get paid")+'</small>'+trk(S.paid?4:3)+'</button>'+
-    '<button class="pc" data-pv="done"><b>Slab 5, Tower B</b><small>'+(S.s5done?"₹19.1 L · sent to Anil for a site check":"₹19.1 L · poured 23 Dec · tap to mark done")+'</small>'+trk(S.s5done?1:0)+'</button>'+
-    '<div class="pc"><b>Columns L5, Tower B</b><small>₹9.6 L · checked on site, waiting to be certified</small>'+trk(2)+'</div>'+
-    '</div>'+pnav("work")+
-    '<div class="scrim'+(S.sheet?" open":"")+'" data-act="closehero"></div>'+
-    '<div class="sheet'+(S.sheet?" open":"")+'" role="dialog" aria-label="Get paid now"><div class="grab"></div>'+
-    '<small style="color:#26890d;font-weight:700">Slab 4, Tower B · certified today at 11:02</small><div class="amt">₹18,40,000</div>'+
-    '<div class="kv"><span>Usual payment date</span><b>about 9 Mar · 75 days</b></div><div class="kv"><span>Fee to get paid now</span><b>0.6% · ₹11,040</b></div><div class="kv"><span>In your account</span><b style="color:#26890d">Today by 4 pm</b></div>'+
-    '<p class="note">A partner bank pays you against the certificate. No collateral. The owner repays the bank on the usual date.</p>'+
-    '<button class="btn g pbtn" data-act="paynow">Get paid now · ₹18,28,960</button><button class="btn o pbtn" data-act="closehero">Wait for the usual date</button></div>'+
-    '<div class="toast" id="toast"><small>Milestone to Money · 11:02</small><b>Slab 4 is certified.</b> You can get paid today.</div>';
-  }
+  var h="",v=S.pv,off=Math.abs(S.qty-140)/140;
+  if(v==="work"){
+    h=head("Rakesh Formworks","My work")+'<div class="pb"><div class="money"><small>'+(S.paid?"Paid today for Slab 4":"Certified, not paid yet")+'</small><strong>'+(S.paid?R(NET):L(18.4+(S.colCert?9.6:0)))+'</strong><span>'+(S.paid?"In your account at 15:41":"Due about 10 March. Slab 4 can be paid today for a fee.")+'</span></div><div class="lbl">Tower B, Riverside Pune</div>'+
+    '<button class="pc" data-act="'+(S.paid?"gopaid":"openhero")+'"><b>Slab 4</b><small>₹18.4 L</small>'+step(S.paid?4:3,S.paid?"today, early":"Priya Nair, today")+'<span class="go">'+(S.paid?"See how it moved":S.waited?"Due about 10 March. Offer open until 31 Dec":"See today's offer")+'</span></button>'+
+    '<button class="pc" data-pv="done"><b>Slab 5</b><small>₹19.1 L, poured 23 Dec</small>'+step(S.s5?1:0,S.s5?"now with Anil Deshmukh":"")+'<span class="go">'+(S.s5?"See what you sent":"Mark it done")+'</span></button>'+
+    '<div class="pc"><b>Columns, level 4</b><small>₹9.6 L</small>'+step(S.colCert?3:2,S.colCert?"Priya Nair, today":"waiting for the contractor to certify")+'</div></div>'+pnav("work")+(S.sheet?sheet():"")+(S.toast?'<div class="toast" role="status"><b>Slab 4 is certified.</b><br>You can wait, or get paid today.</div>':'')}
   if(v==="done"){
-    h='<div class="pt"><button class="bk" data-pv="work" aria-label="Back">‹</button><div><small>Mark done</small><b>Slab 5, Tower B</b></div></div><div class="pb">';
-    if(S.s5done){h+='<div class="big-ok">'+TICK+'<b>Sent for a site check</b><p class="note">Anil Deshmukh, site engineer, usually checks within a day. You\'ll get a note when he does.</p></div><div class="pc">'+trk(1)+'</div><button class="btn o pbtn" data-pv="work">Back to my work</button>'}
-    else h+='<div class="photo"><span>📍 Tower B, L5 · 23 Dec 18:12</span></div>'+
-    '<div class="pc"><div class="kv"><span>Quantity</span><b>142 m³</b></div><div class="kv"><span>Contract item</span><b>RCC M30 slab</b></div><div class="kv"><span>Location</span><b>Tower B, L5 ✓</b></div></div>'+
-    '<div class="ai"><b class="lab">AI check</b>The photo was taken at Tower B. The quantity is within 2% of the drawing. Ready to send.</div>'+
-    '<button class="btn pbtn" data-act="s5" style="margin-top:14px">Send for site check</button><p class="note" style="text-align:center">Goes to Anil Deshmukh, site engineer</p>';
-    h+='</div>'+pnav("work");
-  }
+    h=head("Mark it done","Slab 5, Tower B",1)+'<div class="pb">';
+    if(S.s5)h+='<div class="big-ok">'+TICK+'<strong>Sent for a site check</strong><p class="note">Anil Deshmukh usually checks within a day.</p></div><div class="pc">'+kv("Quantity",S.qty+" m³")+kv("Photo","25 Dec, 15:20, Tower B")+step(1,"now with Anil Deshmukh")+'</div>'+btn("s5undo","Take it back","o pbtn");
+    else if(!S.photo)h+='<button class="cam" data-act="photo"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg>Take a site photo<small>The prototype uses a drawing in its place</small></button><div class="pc">'+kv("Contract item","M30 concrete slab")+kv("Quantity on the drawing","140 m³")+'</div><button class="btn pbtn" data-act="photo">Open the camera</button>';
+    else h+='<div class="photo">'+PHOTO+'<span>Tower B, level 5 · 25 Dec, 15:20</span></div><div class="pc"><div class="kv" style="align-items:center"><span>Concrete poured</span><span class="qty"><button data-act="qm" aria-label="Less">−</button><b aria-live="polite">'+S.qty+' m³</b><button data-act="qp" aria-label="More">+</button></span></div></div>'+
+      (off<=.05?'<div class="ai"><span class="lab">AI check</span>The photo was taken at Tower B, and '+S.qty+' m³ is close to the drawing.<small>Drawing S-204 says 140 m³</small></div>':'<div class="ai un"><span class="lab">AI not sure</span>'+S.qty+' m³ is '+Math.round(off*100)+'% '+(S.qty>140?"more":"less")+' than the drawing. You can still send it, and Anil will measure it.<small>Drawing S-204 says 140 m³</small></div>')+
+      btn("s5","Send for a site check","pbtn")+btn("rephoto","Take the photo again","o pbtn");
+    h+='</div>'+pnav("work")}
   if(v==="paid"){
-    h='<div class="pt"><button class="bk" data-pv="work" aria-label="Back">‹</button><div><small>Money</small><b>Slab 4, Tower B</b></div></div><div class="pb">';
-    if(S.paid){h+='<div class="big-ok">'+TICK+'<b id="pamt">₹18,28,960</b><p class="note">In your account at 15:41 · ref …4471</p></div>'+
-    '<div class="lbl">How this money moved</div><div class="tl"><div>Done<small>18 Dec · Rakesh</small></div><div>Verified on site<small>19 Dec · Anil Deshmukh, site engineer</small></div><div>Certified<small>25 Dec 11:02 · EPC commercial</small></div><div>Paid early<small>25 Dec 15:41 · partner bank</small></div><div class="off">Owner repays the bank<small>about 9 Mar</small></div></div>'+
-    '<div class="ai"><b class="lab">Next</b>December wages for your 60 crew can go out tomorrow. 3 supplier bills are due this week: ₹6.2 L.</div>'}
-    else h+='<div class="pc"><b>Slab 4 is certified</b><small>₹18.4 L · usual date about 9 Mar</small>'+trk(3)+'</div><button class="btn g pbtn" data-act="openhero">See how to get paid today</button>';
-    h+='</div>'+pnav("paid");
-  }
-  if(v==="chg"){
-    h='<div class="pt"><div><small>Changes</small><b>Extra shear wall, L6</b></div></div><div class="pb">'+
-    '<div class="pc"><small>Raised by EPC site team · 24 Dec</small><div class="kv"><span>Extra concrete</span><b>18 m³</b></div><div class="kv"><span>Contract rate</span><b>₹6,400 per m³</b></div><div class="kv"><span>Price</span><b>₹1,15,200</b></div><div class="kv"><span>Time</span><b>+2 days</b></div></div>'+
-    '<div class="ai"><b class="lab">AI check</b>Priced from your contract rate. Both sides agree before work starts.</div>'+
-    '<div class="tl" style="margin-top:14px"><div>You · agreed<small>24 Dec 17:40</small></div><div class="'+(S.chgOk?"":"off")+'">EPC commercial · '+(S.chgOk?"agreed":"waiting")+'</div><div class="'+(S.chgOk?"":"off")+'">Owner · '+(S.chgOk?"approved · start work":"waiting")+'</div></div></div>'+pnav("chg");
-  }
-  p.innerHTML=h;
-  var n=NOTES[v];$("#pnote").innerHTML='<small>'+n[0]+'</small><h2>'+n[1]+'</h2><p>'+n[2]+'</p><div class="who"><div class="av">RP</div>Rakesh Pawar · runs a 60-person formwork firm · on site all day</div><p style="font-size:11px;color:#63666a;margin-top:24px">Unofficial concept by Samir Vijay Kumar. Not affiliated with Deloitte. Fictional people and figures.</p>';
-  if(v==="hero"&&!S.paid){
-    if(!S.sheet){var t=$("#toast");setTimeout(function(){t&&t.classList.add("open")},RM?0:250);setTimeout(function(){t&&t.classList.remove("open");S.sheet=true;openSheet()},RM?0:1500)}
-  }
-  if(v==="paid"&&S.paid&&S.justPaidP){count($("#pamt"),1828960,function(x){return "₹"+Math.round(x).toLocaleString("en-IN")},900);S.justPaidP=false}
-  post();
-}
-function openSheet(){var s=$(".sheet"),c=$(".scrim");if(s){s.classList.add("open");c.classList.add("open");var b=$("[data-act=paynow]");b&&b.focus({preventScroll:true})}}
-function setDev(d){S.dev=d;B.classList.toggle("phone",d==="phone");document.querySelectorAll("[data-dev]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.dev===d))});d==="phone"?prender():render()}
-function post(){try{parent!==window&&parent.postMessage({m2m:"state",dev:S.dev,view:S.dev==="phone"?S.pv:S.view},location.origin)}catch(e){}}
+    h=head("Money","Slab 4, Tower B")+'<div class="pb">'+(S.paid?'<div class="big-ok">'+TICK+'<strong>'+R(NET)+'</strong><p class="note">In your account at 15:41. The fee was '+R(FEE)+'.</p></div><div class="lbl">How this money moved</div>'+
+      tl([["Done","You, 18 Dec",1],["Verified on site",ANIL+", 19 Dec",1],["Certified","Priya Nair, 25 Dec, 11:02, after the 7-day strength test",1],["Paid early","Partner bank, 25 Dec, 15:41",1],["Owner repays the bank","About 10 March. Nothing for you to do",0]])+'<div class="pc"><b>What\'s due next</b>'+kv("Wages for 60 people","1 Jan")+kv("3 supplier bills","₹6.2 L this week")+'</div>'
+      :'<div class="pc"><b>Not paid yet</b><small>₹18.4 L, due about 10 March</small>'+step(3,"Priya Nair, today")+'</div>'+btn("openhero","See today's offer","g pbtn"))+'</div>'+pnav("paid")}
+  if(v==="chg")h=head("Changes","Extra shear wall, level 6")+'<div class="pb"><div class="pc">'+CHKV+'</div>'+chgTl("phone")+'<p class="note">Please don\'t start until all three have agreed. You\'ll get a message.</p></div>'+pnav("chg");
+  $("#pscr").innerHTML=h;
+  if(S.sheet)[].forEach.call($("#pscr").children,function(c){if(!c.matches(".sheet,.scrim"))c.inert=true});
+  var n=NOTES[S.sheet||S.toast?"hero":v];
+  $("#pnote").innerHTML='<small>'+n[0]+'</small><h2>'+n[1]+'</h2><p>'+n[2]+'</p><div class="who"><div class="av">RP</div><span>Rakesh Pawar runs a 60-person formwork firm and is on site all day</span></div><p style="font-size:13px;color:var(--mut);margin-top:18px">Unofficial concept. Not affiliated with Deloitte. Fictional people and figures.</p>'}
 
+/* ---------- guided steps ---------- */
+var TOUR=[["done","Mark the work done"],["hero","Certified. Get paid today?"],["paid","See how the money moved"],["map","Did our money reach the site?"],["tie","Check the bill before paying"],["epc","Clear what the contractor holds"]];
+var timers=[];
+function go(k){
+  timers.forEach(clearTimeout);S.sheet=0;S.dlg=false;S.toast=false;
+  if(k==="reset"){var t=S.tour;S=fresh();S.tour=t?1:0;if(t)return go("done")}
+  if(k==="done"){S.dev="phone";S.pv="done";S.s5=false}
+  if(k==="hero"){S.dev="phone";S.pv="work";S.paid=false;S.hi=false;if(RM)S.sheet=1;else{S.toast=true;timers=[setTimeout(function(){S.toast=false;S.sheet=1;draw(true)},1600)]}}
+  if(k==="paid"){S.dev="phone";S.pv="paid";S.paid=true}
+  if(k==="map"||k==="tie"||k==="chg"){S.dev="desk";S.view=k}
+  if(k==="epc")S.dev="epc";
+  draw(true)}
+function key(el){if(!el||el===B)return null;var a=["data-act","data-view","data-pv","data-dev","data-open"];for(var i=0;i<a.length;i++)if(el.hasAttribute(a[i]))return"["+a[i]+'="'+el.getAttribute(a[i])+'"]';return null}
+var last="";
+function draw(moved){
+  var ph=S.dev==="phone",root=ph?$("#pscr"):B,k=key(document.activeElement),had=k!==null||moved==="focus",sc=ph?$(".pb"):$("#main"),y=sc?sc.scrollTop:0;
+  var now=S.dev+S.view+S.pv+S.s5+S.paid,same=now===last,modal=S.sheet||S.dlg,wasModal=!!$(".sheet,.dlg");last=now;
+  B.classList.toggle("phone",ph);B.classList.toggle("touring",S.tour>0);B.classList.toggle("still",wasModal&&!!modal);
+  document.querySelectorAll(".sw [data-dev]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.dev===S.dev))});
+  if(ph){$("#dlg").innerHTML="";prender()}else render();
+  $(".app").inert=!!S.dlg;
+  if(S.tour){$("#tourt").innerHTML='<small>Step '+S.tour+' of '+TOUR.length+'</small>'+TOUR[S.tour-1][1];$("#tourn").textContent=S.tour<TOUR.length?"Next":"Start over"}
+  sc=ph?$(".pb"):$("#main");if(sc)sc.scrollTop=same?y:0;
+  if(had){var f=modal?$(ph?".sheet":".dlg"):null,t=f?(k&&f.querySelector(k))||f.querySelector(".btn"):(k&&document.querySelector(k+":not([disabled])"))||$("h1")||$(".pb button");
+    if(!f&&t&&t.closest("[inert]"))t=null;if(!t&&ph)t=$(".pb button");if(t)t.focus({preventScroll:true})}
+  try{parent!==window&&parent.postMessage({m2m:"state",dev:S.dev},location.origin)}catch(e){}}
+
+var ACT={photo:function(){S.photo=true},rephoto:function(){S.photo=false},qm:function(){S.qty=Math.max(100,S.qty-4)},qp:function(){S.qty=Math.min(200,S.qty+4)},s5:function(){S.s5=true},s5undo:function(){S.s5=false},
+  openhero:function(){S.pv="work";S.toast=false;S.sheet=1},closehero:function(){S.sheet=0},wait:function(){S.sheet=0;S.waited=true},offer1:function(){S.sheet=1},offer2:function(){S.sheet=2},lang:function(){S.hi=!S.hi},
+  paynow:function(){S.paid=true;S.sheet=0;S.pv="paid"},gopaid:function(){S.pv="paid"},
+  lhold:function(){S.lift="hold"},lpay:function(){S.lift="pay"},all:function(){S.all=!S.all},ask:function(){S.asked=true},review:function(){S.dlg=true},dclose:function(){S.dlg=false},tieok:function(){S.dlg=false;S.ok=true},undo:function(){S.ok=false},
+  nudge:function(){S.nudge=true},recheck:function(){S.recheck=true},own:function(){S.own=true},epc:function(){S.epc=true},cert:function(){S.colCert=true},shree:function(){S.shree=true}};
 document.addEventListener("click",function(e){
-  var t=e.target.closest("[data-dev],[data-view],[data-pv],[data-act],[data-go],[data-nudge]");if(!t)return;
-  if(t.dataset.dev)return setDev(t.dataset.dev);
-  if(t.dataset.view){S.view=t.dataset.view;return render()}
-  if(t.dataset.go){S.view=t.dataset.go;return render()}
-  if(t.hasAttribute("data-nudge")){S.nudged=true;return render()}
-  if(t.dataset.pv){S.sheet=false;S.pv=t.dataset.pv;return prender()}
-  var a=t.dataset.act;
-  if(a==="s5"){S.s5done=true;prender()}
-  if(a==="openhero"){S.pv="hero";S.sheet=true;prender();openSheet()}
-  if(a==="closehero"){S.sheet=false;S.pv="work";prender()}
-  if(a==="paynow"){S.paid=true;S.sheet=false;S.justPaid=true;S.justPaidP=true;S.pv="paid";prender()}
-  if(a==="gopaid"){S.pv="paid";prender()}
-  if(a==="tieok"){S.tieDone=true;render()}
-  if(a==="tieq"){t.textContent="Question sent to the EPC ✓";t.disabled=true}
-  if(a==="chgok"){S.chgOk=true;S.dev==="phone"?prender():render()}
-});
-mq.addEventListener("change",function(){B.classList.toggle("narrow",mq.matches);if(mq.matches&&S.dev!=="phone")setDev("phone")});
-addEventListener("message",function(e){
-  if(e.origin!==location.origin||!e.data||e.data.m2m!=="go")return;var k=e.data.step;
-  if(k==="reset"){S.s5done=S.paid=S.tieDone=S.chgOk=S.sheet=S.nudged=false;S.view="map";S.pv="work";return setDev(mq.matches?"phone":"desk")}
-  if(k==="done"){S.pv="done";return setDev("phone")}
-  if(k==="hero"){S.paid=false;S.sheet=false;S.pv="hero";return setDev("phone")}
-  if(k==="paid"){if(!S.paid){S.paid=true;S.justPaidP=true}S.pv="paid";return setDev("phone")}
-  if(k==="map"){S.view="map";if(S.paid)S.justPaid=true;return setDev("desk")}
-  if(k==="tie"){S.view="tie";return setDev("desk")}
-  if(k==="chg"){S.view="chg";return setDev("desk")}
-});
-setDev(S.dev);
+  var t=e.target.closest("[data-dev],[data-view],[data-pv],[data-act],[data-open]");if(!t)return;var d=t.dataset;
+  if(d.act==="next"){S.tour=S.tour%TOUR.length+1;return S.tour===1?go("reset"):go(TOUR[S.tour-1][0])}
+  timers.forEach(clearTimeout);S.toast=false;
+  if(d.dev)S.dev=d.dev,S.sheet=0;else if(d.view)S.view=d.view;else if(d.pv)S.sheet=0,S.pv=d.pv;else if(d.open)S.open=S.open===+d.open?-1:+d.open;else if(ACT[d.act])ACT[d.act]();
+  draw("focus")});
+document.addEventListener("keydown",function(e){
+  var m=$(".sheet,.dlg");if(!m)return;
+  if(e.key==="Escape"){S.sheet=0;S.dlg=false;return draw("focus")}
+  if(e.key==="Tab"){var f=m.querySelectorAll("button"),a=f[0],z=f[f.length-1],c=document.activeElement;if(!m.contains(c)){e.preventDefault();a.focus()}else if(e.shiftKey&&c===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&c===z){e.preventDefault();a.focus()}}});
+addEventListener("message",function(e){if(e.origin===location.origin&&e.data&&e.data.m2m==="go")go(e.data.step)});
+var tr=parseInt(Q.get("tour"),10);
+if(tr>=1&&tr<=TOUR.length){S.tour=tr;go(TOUR[tr-1][0])}else draw();
 })();
 </script>
 </body>

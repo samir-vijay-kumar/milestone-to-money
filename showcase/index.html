@@ -10,7 +10,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Milestone to Money · an unofficial project payments concept by Samir Vijay Kumar</title>
-<meta name="description" content="On a big build, money moves down a chain from owner to contractor to the crews on site. Milestone to Money shows everyone where it is, and pays a small subcontractor on the day their work is certified. Unofficial concept by Samir Vijay Kumar, not affiliated with Deloitte.">
+<meta name="description" content="On a big build, money moves down a chain from owner to contractor to the crews on site. Milestone to Money shows everyone where it is, and lets a small subcontractor get paid on the day their work is certified. Unofficial concept by Samir Vijay Kumar, not affiliated with Deloitte.">
 <meta name="author" content="Samir Vijay Kumar">
 <meta property="og:title" content="Milestone to Money">
 <meta property="og:description" content="An unofficial project payments concept by Samir Vijay Kumar.">
@@ -34,19 +34,19 @@ header.top{position:sticky;top:0;z-index:10;background:rgba(250,247,242,.92);bac
 .top nav a{text-decoration:none;color:var(--muted)}.top nav a:hover{color:var(--ink)}
 .cta{background:var(--ink);color:var(--paper);text-decoration:none;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-.hero{display:grid;grid-template-columns:1fr 1fr;gap:24px 56px;align-items:center;padding:56px 24px 72px}
-.hero .stage{grid-column:1/-1;margin-top:24px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:24px 56px;align-items:center;padding:32px 24px 64px}
+.hero .stage{grid-column:1/-1;margin-top:0}
 .pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
 .pills span{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;color:var(--muted);background:#fff}
-h1{font-family:var(--serif);font-weight:600;font-size:clamp(40px,6vw,68px);line-height:1.02;margin:0 0 18px;letter-spacing:-.01em}
-.promise{font-size:20px;line-height:1.5;margin:0 0 18px;max-width:34em}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(40px,4.6vw,56px);line-height:1.02;margin:0 0 18px;letter-spacing:-.01em}
+.promise{font-size:18px;line-height:1.5;margin:0 0 14px;max-width:34em}
 .unoff{font-size:13px;color:var(--muted);border-left:3px solid var(--line);padding-left:12px;margin:0 0 10px}
-.role{font-size:14px;color:var(--muted);margin:0 0 28px}
+.role{font-size:14px;color:var(--muted);margin:0}
 .tour h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px}
-.tour ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.tour button{width:100%;text-align:left;display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 16px;line-height:1.5;font:inherit;cursor:pointer;color:var(--ink)}
+.tour ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tour button{width:100%;text-align:left;display:flex;gap:10px;align-items:flex-start;height:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font:500 15px/1.35 var(--sans);cursor:pointer;color:var(--ink)}
 .tour button:hover,.tour button[aria-current="true"]{border-color:var(--ink)}
-.tour button b{font-family:var(--serif);font-size:34px;line-height:.9;min-width:30px;align-self:flex-start;padding-top:2px}
+.tour button b{font-family:var(--serif);font-size:26px;line-height:1;min-width:18px;align-self:flex-start;padding-top:2px}
 .tour button span{display:block;font-size:13px;color:var(--muted)}
 .tour .row2{display:flex;gap:16px;margin-top:14px;font-size:14px;font-weight:600}
 .tour .row2 button{all:unset;cursor:pointer;text-decoration:underline}
@@ -67,6 +67,11 @@ h2.st{font-family:var(--serif);font-weight:600;font-size:clamp(28px,3.6vw,42px);
 .stat p{margin:0;font-size:14px;color:var(--muted)}
 .src{font-size:13px;color:var(--muted)}.src a{color:var(--muted)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card p:not(.sub){font-size:15px;line-height:1.7;margin:0}
+.chain{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.chain li{position:relative;border-top:3px solid var(--ink);padding:18px 24px 0 0}.chain li::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--accent);border:3px solid var(--paper);box-shadow:0 0 0 1px var(--ink)}.chain li:last-child{border-top-style:dashed}.chain li:last-child::before{background:var(--paper)}
+.chain small{color:var(--muted);font-size:13px;font-weight:600}.chain b{display:block;font-family:var(--serif);font-size:21px;line-height:1.3;margin:2px 0 6px}.chain p{font-size:15px;line-height:1.65;margin:0}
+.scroll{overflow-x:auto;margin:0 0 32px}.ba{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6}.ba th{text-align:left;font-family:var(--serif);font-size:19px;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 24px 8px 0}.ba td{width:50%;vertical-align:top;border-bottom:1px solid var(--line);padding:12px 24px 12px 0}.ba td:first-child{color:var(--muted)}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
 .card h3{font-family:var(--serif);font-weight:600;font-size:22px;margin:0 0 6px}
 .card .sub{color:var(--muted);font-size:14px;margin:0 0 12px}
@@ -110,17 +115,17 @@ footer .links a:first-child{background:var(--paper);color:var(--ink)}
 footer small{display:block;color:rgba(250,247,242,.65);font-size:13px;margin-top:4px}
 @media(max-width:1020px){.hero{grid-template-columns:1fr;align-items:start}.feat>div{display:block}.feat.ph{grid-template-columns:1fr;gap:20px}.feat.ph>img{max-width:300px}.feat.ph>div{grid-column:1}.top nav{display:none}.top .cta{margin-left:auto}}
 @media(max-width:860px){
-  .screen,.hint,.tour{display:none}
+  .screen,.hint,.tour .row2{display:none}.tour{order:3}
   .poster{display:block;position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line)}
   .poster img{filter:blur(1.5px) brightness(.92);max-width:100%}
   .poster a{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-decoration:none;background:rgba(250,247,242,.35)}
   .poster a b{background:var(--ink);color:var(--paper);padding:14px 26px;border-radius:999px;font-size:16px}
   .poster a span{font-size:13px;font-weight:600;background:rgba(250,247,242,.9);padding:2px 10px;border-radius:99px}
-  .stats,.grid2,.hmw,.steps{grid-template-columns:1fr}
+  .stats,.grid2,.grid3,.hmw,.steps{grid-template-columns:1fr}.chain{grid-template-columns:1fr;border-left:3px solid var(--ink);margin-left:6px}.chain li,.chain li:last-child{border:0;padding:0 0 22px 22px}.chain li::before{top:6px;left:-9px}
   .shots{grid-template-columns:1fr}.shots.p3{grid-template-columns:repeat(2,1fr)}
   .sec{padding:52px 0}
 }
-@media(max-width:700px){.hero{padding:32px 20px 48px;gap:20px}.wrap{padding:0 20px}}
+@media(max-width:700px){.tour ol{grid-template-columns:1fr}.hero{padding:24px 20px 48px;gap:20px}.wrap{padding:0 20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 @media(max-width:600px){.poster img{max-width:340px;margin:0 auto}}
@@ -138,27 +143,27 @@ footer small{display:block;color:rgba(250,247,242,.65);font-size:13px;margin-top
 <main id="main">
 <section class="hero wrap" id="prototype" aria-labelledby="t">
   <div>
-    <div class="pills"><span>Product design</span><span>Fintech</span><span>Working prototype</span></div>
     <h1 id="t">Milestone to Money</h1>
-    <p class="promise">On a big build, money moves down a chain, from the owner to the contractor to the crews on site. This shows everyone where it is, and pays a small subcontractor on the day their work is certified.</p>
+    <p class="promise">On a big build, money moves down a chain, from the owner to the main contractor to the crews on site. This shows everyone where it is, and lets a small subcontractor get paid on the day their work is certified.</p>
     <p class="unoff">An unofficial concept, designed in the style of Deloitte's public visual language</p>
     <p class="role">Concept, design and prototype by Samir Vijay Kumar · Dec 2026</p>
   </div>
-    <div class="tour">
-      <h2>Try it in 5 steps</h2>
-      <ol>
-        <li><button data-step="done"><b>1</b><div>Mark the work done<span>A site photo and a quantity are the proof</span></div></button></li>
-        <li><button data-step="hero"><b>2</b><div>Certified at 11:02, paid by 4 pm<span>Rakesh sees the fee and chooses to get paid today</span></div></button></li>
-        <li><button data-step="paid"><b>3</b><div>See how the money moved<span>Every step has a name and a time</span></div></button></li>
-        <li><button data-step="map"><b>4</b><div>Did our money reach the site?<span>Kavita sees the whole chain and where it's stuck</span></div></button></li>
-        <li><button data-step="tie"><b>5</b><div>Check the bill before paying<span>The AI flags 2 lines. Kavita decides.</span></div></button></li>
-      </ol>
-      <div class="row2"><button data-step="reset">Start over</button><a href="app/">Open full screen ↗</a></div>
-    </div>
+  <div class="tour">
+    <h2>Try it in 6 steps</h2>
+    <ol>
+      <li><button data-step="done"><b>1</b><div>Mark the work done<span>Rakesh adds a photo and a quantity</span></div></button></li>
+      <li><button data-step="hero"><b>2</b><div>Certified. Get paid today?<span>He sees the fee next to his own loan</span></div></button></li>
+      <li><button data-step="paid"><b>3</b><div>See how the money moved<span>A name and a time at every step</span></div></button></li>
+      <li><button data-step="map"><b>4</b><div>Did our money reach the site?<span>Kavita sees where every rupee went</span></div></button></li>
+      <li><button data-step="tie"><b>5</b><div>Check the bill before paying<span>The AI is unsure about one line</span></div></button></li>
+      <li><button data-step="epc"><b>6</b><div>Clear what the contractor holds<span>Priya unblocks the bill</span></div></button></li>
+    </ol>
+    <div class="row2"><button data-step="reset">Start over</button><a href="app/">Open full screen ↗</a></div>
+  </div>
   <div class="stage">
     <div class="screen"><div class="vp" id="vp"><iframe id="proto" src="app/?embed=1" title="Milestone to Money prototype" loading="lazy"></iframe></div></div>
-    <p class="hint">Everything in the prototype responds to a click. Switch between Kavita on desktop and Rakesh on his phone.</p>
-    <div class="poster"><picture><source media="(max-width:600px)" srcset="assets/screens/03-paid-on-proof.jpg"><img src="assets/screens/06-money-map.jpg" alt="" width="1440" height="900"></picture><a href="app/"><b>View prototype</b><span>Opens full screen</span></a></div>
+    <p class="hint">What one person does changes what the others see. Pay Rakesh early, then open Kavita's bill check.</p>
+    <div class="poster"><picture><source media="(max-width:600px)" srcset="assets/screens/03-paid-on-proof.jpg"><img src="assets/screens/06-money-map.jpg" alt="" width="1440" height="900"></picture><a href="app/?tour=1"><b>View prototype</b><span>Opens full screen, with 6 guided steps</span></a></div>
   </div>
 </section>
 
@@ -166,26 +171,28 @@ footer small{display:block;color:rgba(250,247,242,.65);font-size:13px;margin-top
 <section class="sec" id="why" aria-labelledby="why-h">
   <p class="kicker">Why it matters</p>
   <h2 class="st" id="why-h">The people who pour the concrete are the last to get paid</h2>
-  <p class="lead" style="font-style:italic">It's 6 pm on a site in Pune. Rakesh's crew has just finished a slab on Tower B. Sixty people will want their wages on the first of the month. The money for this slab should reach him in about 75 days. Until then, he borrows at 18%, and hopes nothing upstream gets stuck.</p>
-  <p class="lead">On a large project, the owner pays the main contractor, who pays dozens of subcontractors, who pay suppliers and crews. Each link keeps its own spreadsheets and paper certificates, so nobody sees the whole chain. The owner may pay on time and still hear about a problem only when a crew stops work.</p>
+  <p class="lead" style="font-style:italic">It's 6 pm on a site in Pune. Rakesh's crew has just finished a slab on Tower B. Sixty people will want their wages on the first of the month. The money for this slab should reach him in about 75 days. Until then he borrows, and hopes nothing further up the chain gets stuck.</p>
+  <p class="lead">On a large project, the owner pays the main contractor, who pays dozens of subcontractors, who pay suppliers and crews. Each link keeps its own spreadsheets and paper certificates, so nobody sees the whole chain. The owner can pay on time and still hear about a problem only when a crew stops work.</p>
   <div class="stats">
-    <div class="stat"><b>About 70%</b><p>of contractors and subcontractors say late payment is a regular part of their work.</p></div>
-    <div class="stat"><b>₹8.1 lakh crore</b><p>is held up in late payments to small businesses in India.</p></div>
-    <div class="stat"><b>Over 3 in 4</b><p>contractors would give a discount to be paid sooner.</p></div>
+    <div class="stat"><b>₹8.1 lakh crore</b><p>is held up in late payments to small businesses in India, across all industries.</p></div>
+    <div class="stat"><b>About 70%</b><p>of contractors and subcontractors in a PYMNTS report say they're regularly paid late.</p></div>
+    <div class="stat"><b>Over 3 in 4</b><p>contractors in the same report would give a discount to be paid sooner.</p></div>
   </div>
-  <p class="src">Sources: <a href="https://www.pymnts.com/digital-payments/2026/the-construction-problem-few-talk-about-payment-delays/" rel="noopener">PYMNTS Intelligence, Feb 2026</a> · <a href="https://www.businesstoday.in/industry/story/rs-81-lakh-crore-stuck-in-dues-msme-growth-hinges-on-dispute-reform-warns-white-paper-518307-2026-02-27" rel="noopener">Business Today, Feb 2026</a> · <a href="https://www.constructionworld.in/policy-updates-and-economic-news/contractors-halt-work-over-rs-900-billion-unpaid-dues/69836" rel="noopener">Construction World, Mar 2025</a> · <a href="https://www.khl.com/news/disputes-costing-almost-us-100-million-per-capital-project/8024469.article" rel="noopener">HKA CRUX via KHL</a></p>
+  <p class="src">Sources: <a href="https://www.businesstoday.in/industry/story/rs-81-lakh-crore-stuck-in-dues-msme-growth-hinges-on-dispute-reform-warns-white-paper-518307-2026-02-27" rel="noopener">Business Today on a Women's Collective Forum white paper, Feb 2026</a> · <a href="https://www.pymnts.com/digital-payments/2026/the-construction-problem-few-talk-about-payment-delays/" rel="noopener">PYMNTS Intelligence, Feb 2026</a>. The PYMNTS article doesn't name the country or the sample size, so I use it only as a general signal.</p>
 </section>
 
 <section class="sec" id="who" aria-labelledby="who-h">
   <p class="kicker">The users and the problem</p>
-  <h2 class="st" id="who-h">Two people, one at each end of the chain</h2>
-  <div class="grid2">
-    <div class="card"><h3>Kavita, 41</h3><p class="sub">Project finance head · a developer building a large mixed-use project (fictional) · Pune</p><ul><li>Releases about ₹30 crore a month to one main contractor, who works with 38 subcontractors</li><li>Pays on time, but can't tell if the money reaches the site</li><li>Checks 40-line bills by hand against certificates in another system</li><li>Works on a laptop, between site reviews and board updates</li></ul></div>
-    <div class="card"><h3>Rakesh, 46</h3><p class="sub">Owner of a 60-person formwork and concrete firm (fictional) · on site all day</p><ul><li>Pays for labour and materials up front, and waits 60 to 120 days</li><li>Can't see if his work has been checked, certified or billed</li><li>Bridges the gap with loans at about 18%</li><li>Runs his business from his phone</li></ul></div>
+  <h2 class="st" id="who-h">Three people who each see one piece of the chain</h2>
+  <div class="grid3">
+    <div class="card"><h3>Rakesh, 46</h3><p class="sub">Subcontractor. Runs a 60-person formwork and concrete firm.</p><ul><li>Pays for labour and materials first, then waits 60 to 120 days</li><li>Can't see if his work has been checked, certified or billed</li><li>Borrows at about 18% a year to cover the gap</li><li>Runs the firm from his phone</li></ul></div>
+    <div class="card"><h3>Kavita, 41</h3><p class="sub">Owner's side. Heads project finance for a developer.</p><ul><li>Releases about ₹10 crore a month to one main contractor, who works with 38 subcontractors</li><li>Pays on time, but can't tell if the money reaches the site</li><li>Checks 40-line bills by hand against certificates in another system</li></ul></div>
+    <div class="card"><h3>Priya, 38</h3><p class="sub">Main contractor. Manages certificates, bills and payments.</p><ul><li>Certifies the subcontractors' work, then bills the owner for it</li><li>Gets a whole bill held up when a few lines don't match</li><li>Has the most to lose from being watched, so she needs a reason to join</li></ul></div>
   </div>
-  <p class="ps" style="margin-top:40px">“Nobody can see the whole money chain on a big project, so the smallest firms carry the delay, and the owner finds out when the work stops.”</p>
+  <p class="src" style="margin-top:20px">All three are fictional. The 18% loan and the 60 to 120 day wait are my assumptions, and they need checking with real firms.</p>
+  <p class="ps" style="margin-top:36px">“Nobody can see the whole money chain on a big project, so the smallest firms carry the delay, and the owner finds out when the work stops.”</p>
   <div class="hmw">
-    <div>Show everyone where each milestone stands, from done to paid, with each party seeing only their part?</div>
+    <div>Show everyone where each milestone stands, from done to paid, with each person seeing only their part?</div>
     <div>Turn a certificate into cash the same day, so a small firm doesn't have to borrow to keep working?</div>
     <div>Let the AI do the checking, while a person makes every payment decision?</div>
   </div>
@@ -194,45 +201,76 @@ footer small{display:block;color:rgba(250,247,242,.65);font-size:13px;margin-top
 <section class="sec" id="solution" aria-labelledby="sol-h">
   <p class="kicker">The solution</p>
   <h2 class="st" id="sol-h">One track for every rupee: done, verified, certified, paid</h2>
-  <div class="feat ph"><img src="assets/screens/02-mark-done.jpg" alt="Phone: Mark done for Slab 5, Tower B, with a site photo, 142 cubic metres, location confirmed and an AI check that the photo and quantity match" width="780" height="1688" loading="lazy"><div><p class="num">01</p><h3>Mark it done, with proof</h3><p>Rakesh takes a photo on site and confirms the quantity. Before it goes to the site engineer, the AI checks that the photo was taken at Tower B and that the quantity matches the drawing.</p><p class="why">I wanted the proof to be something Rakesh already does, which is take a photo. A form would have slowed him down.</p></div></div>
-  <div class="feat ph"><img src="assets/screens/03-paid-on-proof.jpg" alt="Phone: Slab 4 certified today at 11:02, 18,40,000 rupees, usual date about 9 March, fee 0.6 percent, in your account today by 4 pm, with Get paid now and Wait buttons" width="780" height="1688" loading="lazy"><div><p class="num">02</p><h3>Certified at 11:02, paid by 4 pm</h3><p>The moment the contractor certifies Slab 4, Rakesh gets a note. A partner bank will pay him today against the certificate. He sees the fee, the usual date and the amount that will land, then chooses.</p><p class="why">Waiting stays one tap away, so early money feels like a fair offer.</p></div></div>
-  <div class="feat ph"><img src="assets/screens/04-paid-trail.jpg" alt="Phone: 18,28,960 rupees credited at 15:41, with a timeline of done, verified, certified, paid early and owner repays the bank" width="780" height="1688" loading="lazy"><div><p class="num">03</p><h3>Paid, with the whole trail</h3><p>The money lands, and the screen shows how it got there, step by step, with a name and a time at each one. It also points to what's next: wages tomorrow, and three supplier bills this week.</p><p class="why">Most payment fights are really about who had the money, and when. A shared trail settles that before it starts.</p></div></div>
-  <div class="feat"><img src="assets/screens/06-money-map.jpg" alt="Desktop money map: 30 crore released, 21.6 crore reached subcontractors, 2.3 crore stuck over 45 days, a chain from owner to crews, and a list of where money is stuck and why" width="1440" height="900" loading="lazy"><div><p class="num">04</p><h3>Did our money reach the site?</h3><p>Kavita's money map answers one question. Four numbers, the chain from owner to crews, and a short list of where money is stuck, each with the reason and one next step.</p><p class="why">Kavita already knows what she paid. What she needs to know is what happened to it after that.</p></div></div>
-  <div class="feat"><img src="assets/screens/07-bill-check.jpg" alt="Desktop bill check: 44 bill lines next to certified work, 2 lines flagged, a suggestion to pay 4.70 crore and hold 11.6 lakh" width="1440" height="900" loading="lazy"><div><p class="num">05</p><h3>Check the bill before paying</h3><p>The contractor's bill sits next to the work that was certified. The AI finds the two lines that don't match, explains each in a sentence and suggests what to pay now. Kavita approves it, or asks the contractor.</p><p class="why">The AI does the matching. A person decides. Nothing is paid without a human approval.</p></div></div>
-  <div class="feat ph"><img src="assets/screens/05-change.jpg" alt="Phone: extra shear wall change priced at 1,15,200 rupees from contract rates, agreed by Rakesh, waiting for the contractor and owner" width="780" height="1688" loading="lazy"><div><p class="num">06</p><h3>Agree the change before the work</h3><p>When the site team adds a shear wall, the change is priced from contract rates and sent to both sides. Work starts once everyone has agreed.</p><p class="why">On large projects, scope change is the biggest cause of disputes. Agreeing the price first keeps it from turning into one.</p></div></div>
+  <div class="feat ph"><img src="assets/screens/02-mark-done.jpg" alt="Phone: Slab 5 with a site photo, 142 cubic metres of concrete, and an AI check that says this is close to the drawing's 140" width="780" height="1688" loading="lazy"><div><p class="num">01</p><h3>Mark it done, with proof</h3><p>Rakesh takes a photo and sets the quantity. The AI compares both with the drawing before anything goes to the site engineer. If the numbers are far apart, it says it isn't sure and leaves the measuring to a person.</p><p class="why">I assumed he takes site photos anyway, so the proof is a photo. A form would have slowed him down.</p></div></div>
+  <div class="feat ph"><img src="assets/screens/03-paid-on-proof.jpg" alt="Phone: Slab 4, 18,40,000 rupees. Usual date about 10 March. Fee to get it today 34,027 rupees, 9 percent a year. The same days on his 18 percent loan cost 68,055 rupees." width="780" height="1688" loading="lazy"><div><p class="num">02</p><h3>Certified at 11:02, paid by 4 pm</h3><p>Once the contractor certifies Slab 4, a partner bank can pay Rakesh that day. He sees the fee in rupees, as a yearly rate, and next to what his own loan would cost for the same days. A second screen shows what he'll receive and what happens if the owner repays late.</p><p class="why">The fair comparison is with his loan, so the loan is on the screen. Waiting is free and takes one tap.</p></div></div>
+  <div class="feat ph"><img src="assets/screens/04-paid-trail.jpg" alt="Phone: 18,05,973 rupees received at 15:41, with a timeline from done to paid early, and the owner repaying the bank in March" width="780" height="1688" loading="lazy"><div><p class="num">03</p><h3>Paid, with the whole trail</h3><p>The money lands, and the screen shows how it got there, with a name and a time at each step. The last step is still open: the owner repays the bank in March.</p><p class="why">When a payment is late, the first argument is about who has it. The trail answers that.</p></div></div>
+  <div class="feat"><img src="assets/screens/06-money-map.jpg" alt="Desktop: a flow from 30 crore released to 21.6 crore with subcontractors, 4.2 crore of the contractor's own work, 1.9 crore on its way and 2.3 crore stuck. Crews and suppliers are marked as not tracked yet." width="1440" height="900" loading="lazy"><div><p class="num">04</p><h3>Did our money reach the site?</h3><p>Kavita sees all ₹30 crore: what reached subcontractors, what paid for the contractor's own work, what's on its way and what's stuck. Each stuck amount has a reason and one next step.</p><p class="why">The last box is empty on purpose. The app can't see what crews are paid until subcontractors share it, and the map says so.</p></div></div>
+  <div class="feat"><img src="assets/screens/07-bill-check.jpg" alt="Desktop: bill 114 with three flagged lines, one where the AI couldn't read the certificate, and Slab 4 marked as already paid by the bank" width="1440" height="900" loading="lazy"><div><p class="num">05</p><h3>Check the bill before paying</h3><p>The AI matches 44 lines to their certificates. It flags two, and says it can't read a third, so Kavita decides that one. Slab 4 was already paid by the bank, so its ₹18.4 lakh is kept for the bank and doesn't go to the contractor again. A second person approves any bill over ₹1 crore.</p><p class="why">An AI that is sure about everything is hard to trust with money. I wanted one line where it says it doesn't know.</p></div></div>
+  <div class="feat"><img src="assets/screens/09-contractor-desk.jpg" alt="Desktop: the contractor's desk with three things waiting, the bill total, and a list of what the owner and subcontractors can see" width="1440" height="900" loading="lazy"><div><p class="num">06</p><h3>Give the contractor a reason to join</h3><p>Priya gets a short list of what's holding up her own bill. When she certifies the columns, ₹9.6 lakh moves from held to payable. The page also tells her what the owner can and can't see.</p><p class="why">The contractor sits in the middle and can block the whole idea. If the tool only watched her, she'd have no reason to use it.</p></div></div>
+  <div class="feat ph"><img src="assets/screens/05-change.jpg" alt="Phone: extra shear wall priced at 1,15,200 rupees. Rakesh has agreed, the main contractor and the owner have not." width="780" height="1688" loading="lazy"><div><p class="num">07</p><h3>Agree the change before the work</h3><p>An extra shear wall is priced from the contract rates and sent to all three people. Work can start once each of them has agreed.</p><p class="why">Each person can only answer for themselves. Kavita's approval never counts as Priya's. Scope change is the <a href="https://www.khl.com/news/disputes-costing-almost-us-100-million-per-capital-project/8024469.article" rel="noopener">leading cause of disputes</a> on large projects, so the record has to be right.</p></div></div>
+</section>
+
+<section class="sec" id="money" aria-labelledby="money-h">
+  <p class="kicker">How the early payment works</p>
+  <h2 class="st" id="money-h">The bank pays first, and the owner repays the bank</h2>
+  <ol class="chain">
+    <li><small>25 Dec, 11:02</small><b>Contractor certifies</b><p>Priya signs off Slab 4. She owes Rakesh ₹18.4 lakh, due in about 75 days.</p></li>
+    <li><small>25 Dec, 15:41</small><b>Bank pays Rakesh</b><p>He receives ₹18,05,973. The bank keeps ₹34,027 as its fee.</p></li>
+    <li><small>When the bill is approved</small><b>Owner sets it aside</b><p>Kavita pays the rest of the bill. Slab 4's ₹18.4 lakh stays back for the bank.</p></li>
+    <li><small>About 10 March</small><b>Owner repays the bank</b><p>The bank gets ₹18.4 lakh. The contractor's debt to Rakesh is closed.</p></li>
+  </ol>
+  <p class="lead">I assumed a fee of 9% a year. No bank has quoted it. It sits above the RBI repo rate, which was <a href="https://www.brickworkratings.com/Research/Brickwork_Ratings_RBI_MPC_Outcome_December_2026.pdf" rel="noopener">6% in December 2026</a>, and at half of what Rakesh pays on his loan. It only works if the owner, the contractor and the bank sign up to these rules before the project starts.</p>
+</section>
+
+<section class="sec" id="fit" aria-labelledby="fit-h">
+  <p class="kicker">Where it fits</p>
+  <h2 class="st" id="fit-h">What exists today, and who would run this</h2>
+  <div class="grid3">
+    <div class="card"><h3>What exists</h3><p>In India, <a href="https://www.impriindia.com/insights/policy-update/trade-receivables-discounting-system-treds-2014-assessing-digital-invoice-financing-for-msmes/" rel="noopener">TReDS</a> already lets small firms sell an accepted invoice to a bank. <a href="https://www.oracle.com/uk/construction-engineering/textura-construction-payment-management/" rel="noopener">Oracle Textura</a> shows payment status across contractors and offers early payment.</p></div>
+    <div class="card"><h3>What this adds</h3><p>The offer starts from certified work on site, and the owner can follow the same slab from the photo to the bank's repayment. The payment itself could run on TReDS. I haven't checked that with a bank.</p></div>
+    <div class="card"><h3>Deloitte's part</h3><p>I pictured a firm like Deloitte setting this up for the owner: writing the payment rules into the contract, running the bill checks, and staying neutral between owner and contractor. This is my own guess at where they could help.</p></div>
+  </div>
 </section>
 
 <section class="sec" id="built" aria-labelledby="built-h">
   <p class="kicker">The build</p>
   <h2 class="st" id="built-h">A phone app for the site, a desktop view for the office</h2>
-  <p class="lead">Rakesh works on his phone and Kavita works at a desk, so the prototype has both, joined by the same data. Pay Rakesh early on the phone, then switch to Kavita, and the money map shows it reaching the site. Below 600px wide, the prototype opens straight into the phone app.</p>
+  <p class="lead">All three views share the same data, and all three open on a phone. The early payment offer can be read in Hindi, though a native speaker hasn't checked it yet.</p>
   <div class="shots p3">
-    <figure><img src="assets/screens/01-my-work.jpg" alt="" width="780" height="1688" loading="lazy"><figcaption>My work</figcaption></figure>
-    <figure><img src="assets/screens/03-paid-on-proof.jpg" alt="" width="780" height="1688" loading="lazy"><figcaption>Paid on proof</figcaption></figure>
-    <figure><img src="assets/screens/04-paid-trail.jpg" alt="" width="780" height="1688" loading="lazy"><figcaption>The trail</figcaption></figure>
+    <figure><img src="assets/screens/10-offer-hindi.jpg" alt="Phone: the early payment offer in Hindi" width="780" height="1688" loading="lazy"><figcaption>The offer in Hindi</figcaption></figure>
+    <figure><img src="assets/screens/11-not-sure.jpg" alt="Phone: the AI says 158 cubic metres is 13 percent more than the drawing and that it isn't sure" width="780" height="1688" loading="lazy"><figcaption>When the AI isn't sure</figcaption></figure>
+    <figure><img src="assets/screens/12-map-phone.jpg" alt="Phone: Kavita's money map as a list of bars" width="780" height="1688" loading="lazy"><figcaption>Kavita's money map on a phone</figcaption></figure>
   </div>
-  <img class="wide" src="assets/screens/08-milestones.jpg" alt="Desktop milestones table: six milestones across four subcontractors, each with a four-step done, verified, certified, paid track" width="1440" height="900" loading="lazy">
+  <img class="wide" src="assets/screens/08-milestones.jpg" alt="Desktop: milestones with the trail for Slab 4 open, showing who did each step and when" width="1440" height="900" loading="lazy">
 </section>
 
 <section class="sec" id="process" aria-labelledby="process-h">
   <p class="kicker">The process</p>
-  <h2 class="st" id="process-h">From a late payment to a same-day one, one decision at a time</h2>
+  <h2 class="st" id="process-h">What I got wrong the first time</h2>
+  <p class="lead">After the first version, I had it critiqued from the view of a design lead on finance products. The critique was AI-assisted, so it doesn't replace testing with real people. It did find real mistakes.</p>
+  <div class="scroll"><table class="ba"><thead><tr><th>First version</th><th>Now</th></tr></thead><tbody>
+    <tr><td>The fee was 0.6% for 75 days, or about 2.9% a year. That's less than half the RBI repo rate.</td><td>9% a year, shown in rupees and next to the cost of his loan.</td></tr>
+    <tr><td>The bank paid for Slab 4, and then the owner's bill paid for it again.</td><td>The bill keeps Slab 4's amount back for the bank.</td></tr>
+    <tr><td>The owner's approval also marked the contractor as agreed.</td><td>Each person answers for themselves.</td></tr>
+    <tr><td>The money map explained ₹2.3 crore of the ₹8.4 crore that hadn't reached subcontractors.</td><td>All ₹30 crore is accounted for, and the part nobody can see is marked.</td></tr>
+    <tr><td>The contractor had no screen.</td><td>Priya has a desk, and a reason to use it.</td></tr>
+  </tbody></table></div>
   <div class="steps">
-    <div><b>Research</b><p>I read payment surveys, Indian news on unpaid contractors, and dispute reports, then shortlisted three fintech problems.</p></div>
-    <div><b>Problem</b><p>I chose the project money chain over deal closings and early payment alone. Early payment became the hero moment inside it.</p></div>
-    <div><b>Wireframes</b><p>Low-fi phone screens for Rakesh and desktop screens for Kavita, all built around the same four-step track.</p></div>
-    <div><b>Prototype</b><p>Plain HTML, CSS and JavaScript. Black, white and one green, in the spirit of Deloitte's public look. No brand assets.</p></div>
+    <div><b>Research</b><p>I read payment surveys, Indian news on unpaid contractors and reports on disputes. I haven't interviewed anyone yet.</p></div>
+    <div><b>Problem</b><p>I compared three ideas: this chain, early payment alone, and closing large deals. Early payment became one moment inside the chain.</p></div>
+    <div><b>Wireframes</b><p>Phone screens for Rakesh and desktop screens for Kavita, built around the same four steps.</p></div>
+    <div><b>Prototype</b><p>Plain HTML, CSS and JavaScript. Black, white and one green, in the spirit of Deloitte's public look.</p></div>
   </div>
   <p class="ai">AI-assisted research and prototyping. I framed the problem, made the design calls and reviewed every screen.</p>
-  <details><summary>See the wireframes</summary><img class="wide" src="assets/wireframes.jpg" alt="Greyscale wireframes of five phone screens and two desktop screens" loading="lazy"></details>
+  <details><summary>See the first wireframes</summary><p style="margin:12px 0 0;font-size:14px">These still show the 0.6% fee, and there is no contractor.</p><img class="wide" src="assets/wireframes.jpg" alt="Greyscale wireframes of five phone screens and two desktop screens" loading="lazy"></details>
 </section>
 
 <section class="sec" id="next" aria-labelledby="next-h">
   <p class="kicker">What's next?</p>
   <h2 class="st" id="next-h">Questions I'd take to a real site and a real finance team</h2>
   <div class="grid2">
-    <div class="card"><h3>Things to test</h3><ul><li>Days from work done to money in a subcontractor's account, before and after</li><li>Do site engineers trust the photo check, or check everything again anyway?</li><li>At what fee does early payment stop feeling fair?</li></ul></div>
-    <div class="card"><h3>Improving the build</h3><ul><li>A view for the main contractor, who sits in the middle of the chain</li><li>Supplier and crew payments, one tier further down</li><li>Marathi and Hindi on the phone app, and a pass on accessibility</li></ul></div>
+    <div class="card"><h3>Things to test</h3><ul><li>Do subcontractors understand the fee, and at what rate do they say no?</li><li>Do site engineers trust the photo check, or measure everything again anyway?</li><li>Would a main contractor sign up to this, and what would they ask for in return?</li></ul></div>
+    <div class="card"><h3>Still open</h3><ul><li>Who carries the loss if the owner disputes the slab after the bank has paid?</li><li>How could subcontractors share what crews are paid without giving away too much?</li><li>Marathi, and the rest of the phone app in Hindi</li></ul></div>
   </div>
 </section>
 </div>
@@ -253,6 +291,7 @@ footer small{display:block;color:rgba(250,247,242,.65);font-size:13px;margin-top
 function fit(){var s=vp.clientWidth/1280;f.style.transform="scale("+s+")"}
 addEventListener("resize",fit);fit();
 document.querySelectorAll("[data-step]").forEach(function(b){b.addEventListener("click",function(){
+  if(!vp.offsetParent){location.href="app/?tour="+([].indexOf.call(document.querySelectorAll(".tour ol button"),b)+1);return}
   document.querySelectorAll(".tour ol button").forEach(function(x){x.removeAttribute("aria-current")});
   if(b.closest("ol"))b.setAttribute("aria-current","true");
   try{f.contentWindow.postMessage({m2m:"go",step:b.dataset.step},location.origin)}catch(e){}

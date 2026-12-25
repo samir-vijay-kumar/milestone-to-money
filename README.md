@@ -27,10 +27,11 @@ Then open http://localhost:8765
 
 ## Prototype modes
 
-- `app/`: full prototype. Desktop opens Kavita's owner view; screens 600px wide or less open Rakesh's phone app full screen. A Desktop/Phone switch sits in the top strip.
-- `app/?embed=1`: no top strip, used inside the story page. The page's "Try it in 5 steps" drives it through `postMessage` (same origin only).
-- `app/?view=map|tie|ms|chg`: opens a desktop screen.
-- `app/?device=phone&pview=work|done|hero|paid|chg`: opens a phone screen.
+- `app/`: full prototype. Desktop opens Kavita's owner view; screens 600px wide or less open Rakesh's phone app. The strip at the top switches between Kavita (owner), Priya (main contractor) and Rakesh (subcontractor) at every size.
+- `app/?tour=1` to `?tour=6`: the six guided steps, with a Next button. The story page uses these on phones.
+- `app/?embed=1`: no top strip, used inside the story page, which drives it through `postMessage` (same origin only).
+- `app/?view=map|tie|ms|chg`: opens one of the owner's screens. `app/?device=epc` opens the contractor's desk.
+- `app/?pview=work|done|hero|paid|chg`: opens a phone screen.
 
 ## Rights
 
